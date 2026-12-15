@@ -1,0 +1,44 @@
+Candidate Name,Email,Job Title,Hiring Manager,Status,Status Date,Assessment Score
+Ava Reed,ava@example.com,Plumber,Jo Park,Assessment Completed,2026-11-14,99
+Ben Fox,ben@example.com,Plumber,Jo Park,Assessment Completed,11/13/2026,0
+Cam Lee,cam@example.com,Dispatcher,Sam Bell,Interview Requested,13 Nov 2026,
+Dee Ray,dee@example.com,Dispatcher,Sam Bell,Interview Requested,11/12/2026,
+Eli West,eli@example.com,Plumber,Jo Park,New candidate,2026-11-08,
+Fay Cole,fay@example.com,Plumber,Jo Park,New candidate,2026-11-07,
+Gus Hill,gus@example.com,Driver,,Interview Requested,12 Nov 2026,
+Hana Yu,hana@example.com,Driver,Jo Park,Assessment Completed,,80
+Ian May,ian@example.com,Driver,,New candidate,02/30/2026,
+Jia Lin,jia@example.com,Driver,Sam Bell,Interview Requested,2026-11-16,
+Kai Wood,kai@example.com,Driver,Jo Park,Assessment Completed,2026-11-10,72
+Kai Wood,kai@example.com,Driver,Jo Park,Assessment Completed,2026-11-10,72
+Luz Cruz,luz@example.com,Driver,Sam Bell,Interview Requested,2026-11-11,
+Luz Cruz,luz@example.com,Dispatcher,Sam Bell,Offer Sent,2026-11-06,
+Max Webb,max@example.com,Driver,Jo Park,Interview Requested,2026-11-13,
+Max Webb,max@example.com,Driver,Jo Park,Assessment Completed,2026-11-01,84
+Nia Lane,nia@example.com,Driver,Jo Park,New candidate,2026-11-01,
+Nia Lane,nia@example.com,Driver,Jo Park,Interview Requested,2026-11-10,
+Nia Lane,nia@example.com,Driver,Jo Park,Interview Scheduled,2026-11-10,
+Oli Shaw,oli@example.com,Plumber,Sam Bell,Interview Requested,2026-11-03,
+Oli Shaw,oli@example.com,Plumber,Sam Bell,Assessment Completed,2026-11-05,77
+Paz Kim,,Driver,Jo Park,Assessment Completed,2026-11-12,10
+Paz Kim,,Driver,Jo Park,Assessment Completed,2026-11-12,10
+Quin Snow,quin@example.com,Plumber,Jo Park,Assessment Completed,2026-11-02,88
+Quin Snow,quin@example.com,Plumber,Jo Park,Rejected,2026-11-06,88
+Rae Dean,rae@example.com,Plumber,Jo Park,Paused,2026-11-01,
+Sol Ng,sol@example.com,Driver,Sam Bell,Hired,2026-11-02,
+Tia Hall,tia@example.com,Driver,Jo Park,Withdrawn,2026-11-03,
+Uma King,uma@example.com,Driver,Jo Park,Send Assessment,2026-11-01,
+Uma King,uma@example.com,Driver,Jo Park,Send Assessment,2026-11-08,
+Vic Gray,vic@example.com,Driver,Sam Bell,Interview Scheduled,2026-11-07,
+Wes Day,wes@example.com,Driver,Jo Park,Offer Sent,2026-11-08,
+"Young, Zoë",zoe@example.com,Driver,Sam Bell,Send Assessment,2026-11-07,
+Alex Lake,alex@example.com,Driver,Jo Park,Interview Scheduled,2026-11-08,
+Bo Sun,bo@example.com,Driver,Jo Park,Assessment Completed,2026-11-13,100
+Bo Sun,bo@example.com,Driver,Jo Park,Assessment Completed,2026-11-13,bad
+Cleo Rice,cleo@example.com,Driver,Jo Park,New candidate,2026-11-01,
+Cleo Rice,cleo@example.com,Driver,Sam Bell,New candidate,2026-11-05,
+Drew Ash,drew@example.com,Driver,Jo Park,Rejected,2026-11-01,
+Drew Ash,drew@example.com,Driver,Jo Park,New candidate,2026-11-02,
+Ezra Pine,ezra@example.com,Driver,Jo Park,New candidate,2026-02-30,
+Ezra Pine,ezra@example.com,Driver,Jo Park,Interview Requested,2026-11-11,
+Flo Hart,flo@example.com,Driver,Sam Bell,,2026-11-02,
