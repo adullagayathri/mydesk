@@ -1,10 +1,13 @@
 import Papa from 'papaparse'
 import { normalizeDate, todayLocal } from './dates'
 
-const statuses = [
+export const activeStages = [
   'New candidate', 'Send Assessment', 'Assessment Completed', 'Interview Requested',
-  'Interview Scheduled', 'Offer Sent', 'Rejected', 'Hired', 'Withdrawn',
+  'Interview Scheduled', 'Offer Sent',
 ] as const
+export const closedStatuses = ['Rejected', 'Hired', 'Withdrawn',
+] as const
+const statuses = [...activeStages, ...closedStatuses] as const
 const required = ['Candidate Name', 'Job Title', 'Status', 'Status Date'] as const
 const optional = ['Email', 'Hiring Manager'] as const
 type Column = typeof required[number] | typeof optional[number]
@@ -82,8 +85,8 @@ export function parseCsv(csv: string, reference = todayLocal()): ImportResult {
     const verification: string[] = []
     const notices: string[] = []
     if (original.length !== headers.length) verification.push('The number of fields differs from the header.')
-    if (!name) verification.push('Missing candidate name.')
-    if (!jobTitle) verification.push('Missing job title.')
+    if (!name) notices.push('Missing candidate name.')
+    if (!jobTitle) notices.push('Missing job title. Kept separately. Reminders may repeat.')
     if (!status) verification.push(field('Status') ? 'Unrecognized status.' : 'Missing status.')
     if (!statusDate) verification.push(field('Status Date') ? 'Invalid or unsupported status date.' : 'Missing status date.')
     else if (statusDate > reportDate) verification.push('Status date is after the report date.')

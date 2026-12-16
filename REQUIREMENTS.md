@@ -28,11 +28,11 @@ Apply one rule per resolved application. Keep thresholds fixed in one place in t
 
 ## Resolving multiple rows
 
-1. Group by normalized email and job title before excluding closed applications. Different jobs stay separate. A blank email leaves the row independent with a visible warning. Still evaluate it. Never merge by name alone.
+1. Group by normalized email and job title before excluding closed applications. Different jobs stay separate. A blank email leaves the row independent with a visible warning. Still evaluate it. Never merge by name alone. When the same normalized name and job have different usable emails, keep both applications eligible and warn about a possible duplicate. Shared managers do not identify candidates.
 2. Keep all source rows and row numbers in memory. Collapse equivalent rows within a group, ignoring score. Compare dates as calendar dates. Check the entire history in chronological order, regardless of file order.
 3. Use the latest reliable row for repeated statuses or forward progress. Show the chosen row, earlier rows and reason. Compute waiting time from the chosen date.
 4. Send the whole group to Verification if any date is unreliable, a status is unknown, records conflict or a transition goes backward. Show all reasons and source rows together. Never pick a winner by file order.
-5. Proposed conflict rules pending customer confirmation — Different candidate names or managers (including a blank versus assigned manager), different statuses on the same date, conflicting closed outcomes or reopening after closure require verification. Missing name or job title also requires verification. Treat unusable email like missing email.
+5. Proposed conflict rules pending customer confirmation — Different nonblank candidate names within a group or competing managers on the latest date (including blank versus assigned), different statuses on the same date, conflicting closed outcomes or reopening after closure require verification. Missing name or job title values produce warnings. Keep rows without a job title independent. Compare only nonblank candidate names. Treat unusable email like missing email. Use the latest reliable manager even when earlier ownership differs. A latest blank leaves the application unassigned.
 6. Proposed forward order — New candidate → Send Assessment → Assessment Completed → Interview Requested → Interview Scheduled → Offer Sent. Allow skipped steps and movement from any active stage to a closed status. Confirm this order with the customer.
 
 Identical repeat applications for the same job cannot be distinguished without an application ID. Rows without email may produce repeated reminders. Explain this limitation beside the warning.
@@ -51,7 +51,7 @@ Only Needs follow-up enters drafts. Each draft includes a subject, manager greet
 | Does Status Date mean entry into the current stage? Do repeated rows reflect history, corrections or reapplications? | Latest reliable status date starts the clock |
 | Are 2, 3 and more than 7 calendar days correct, including weekends and scheduled interviews? | Use the table above |
 | Are slash dates US month first? Which timezone defines today? | US month first and browser-local today |
-| Is the proposed stage order valid? Can applications reopen, move backward or change managers? | Verify exceptions until confirmed |
+| Is the proposed stage order valid? Can applications reopen, move backward or change managers? | Allow dated reassignments and verify backward or reopened stages |
 | Can candidates apply twice to the same job? Are manager names unique? | Email plus job usually identifies an application and manager name identifies one recipient |
 
 ## Acceptance checks
@@ -66,9 +66,11 @@ Use 15 Nov 2026 as the report date unless specified. Use separate applications f
 | 2026-11-12, 11/12/2026 and 12 Nov 2026 | All yield 3 days. Changing report date to Nov 14 yields 2 |
 | Blank date, 02/30/2026, 11/16/2026, blank or unfamiliar status | Verification with reason, no draft entry |
 | Same email and job, repeated stage or forward stages dated Nov 1 and Nov 12, newest row first | Use Nov 12 once, show both rows and explain selection |
-| Same group with a backward step, same-day status conflict, manager conflict or unreliable older date | One verification case per group, no draft entry |
+| Same group with a backward step, same-day status conflict, latest-date manager conflict or unreliable older date | One verification case per group, no draft entry |
 | Active followed by Rejected, Hired or Withdrawn | Closed, no reminder. Reverse order requires verification |
 | Equivalent rows differing only in score, or file without score column | Same outcome and one entry if overdue |
+| Same name and job with different emails | Keep separate with warnings, both eligible |
+| Changed manager on a newer reliable date | Use only the latest owner |
 | Same email with two overdue jobs under one manager | One draft with two entries |
 | Two overdue rows without email | Evaluate separately with warnings, no merging |
 | Missing manager on overdue row | Unassigned with delay shown. An invalid date takes priority and sends it to Verification |

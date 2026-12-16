@@ -34,7 +34,7 @@ Set the report date to **15 November 2026** before comparing results. The date i
 | 33 | Young, Zoë | Follow-up | 8 | Send Assessment over 7 days. Preserve comma and accent |
 | 34 | Alex Lake | Within | 7 | Interview Scheduled at 7 days |
 | 35-36 | Bo Sun | Follow-up | 2 | Scores differ, one assessment reminder |
-| 37-38 | Cleo Rice | Verification | — | Managers disagree |
+| 37-38 | Cleo Rice | Follow-up | 10 | Row 38 reassigns ownership to Sam Bell |
 | 39-40 | Drew Ash | Verification | — | Reopened after rejection |
 | 41-42 | Ezra Pine | Verification | — | Impossible date on row 41 makes chronology unreliable |
 | 43 | Flo Hart | Verification | — | Blank status |
@@ -42,8 +42,8 @@ Set the report date to **15 November 2026** before comparing results. The date i
 ## How to check completeness
 
 1. Compare every table entry against the report, including closed and within-threshold cases. Expand each grouped case to confirm all source rows and the reason for the decision. Each of the 43 source rows must appear exactly once across 32 cases. The 11 additional rows include history and conflicts as well as duplicates.
-2. Expect **11 Follow-up, 1 Unassigned, 10 Verification, 7 Within and 3 Closed**. There are 12 confirmed threshold matches including Gus. Expect two missing-email warnings.
-3. Check both drafts against these exact row lists in any order. Jo Park gets 6 entries (2, 6, 11, 22, 23, 35). Sam Bell gets 5 (4, 13, 14, 31, 33). Verify both jobs for Luz and both independent Paz entries. No other entries or drafts.
+2. Expect **12 Follow-up, 1 Unassigned, 9 Verification, 7 Within and 3 Closed**. There are 13 confirmed threshold matches including Gus. Expect two missing-email warnings.
+3. Check both drafts against these exact row lists in any order. Jo Park gets 6 entries (2, 6, 11, 22, 23, 35). Sam Bell gets 6 (4, 13, 14, 31, 33, 38). Verify both jobs for Luz and both independent Paz entries. No other entries or drafts.
 4. Compare preview, copied and downloaded text. Each entry gives name, job, status, days and action. Verify calls for assessment cases, check booking for interview requests and review next steps for other active stages. Never assert a missed call or unbooked interview. Scores must be absent.
 5. Repeat with rows reversed, comparing by application rather than row number. Repeat without Assessment Score. Decisions and draft membership must stay the same.
 
