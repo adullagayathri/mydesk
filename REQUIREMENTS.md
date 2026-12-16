@@ -58,7 +58,7 @@ Only Needs follow-up enters drafts. Each draft includes a subject, manager greet
 
 - [x] **Manual verification, original Discovered spreadsheet.** The project owner reports testing the original spreadsheet and verifying the website’s functionality. No counts, timings, itemized results or separate customer sign-off were provided.
 - [x] **Automated verification, synthetic data.** The [release report](evidence/REPORT.md) links to the local test results and Chrome checks. No automated test used the original customer file.
-- [ ] **Hosted site verification.** Check the deployed URL after GitHub Pages publishes the build.
+- [x] **Hosted smoke check, synthetic data.** After the [successful Pages deployment](https://github.com/adullagayathri/mydesk/actions/runs/49746323992), Chrome received HTTP 200 from [MyDesk](https://adullagayathri.github.io/mydesk/). The sample dashboard matched the expected category counts and two managers. Start over, worksheet selection and the receipt for a fictional Excel workbook worked without reported page errors.
 
 ## Synthetic acceptance cases
 

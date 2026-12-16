@@ -2,6 +2,8 @@
 
 **Your Monday, handled.**
 
+[Open MyDesk](https://adullagayathri.github.io/mydesk/) · [Source repository](https://github.com/adullagayathri/mydesk)
+
 MyDesk helps an office manager review a weekly Discovered export, identify applications that may need attention and prepare one email per hiring manager. The customer described a two-hour Monday review. Time savings have not been measured.
 
 **Development is frozen.** The project owner reports manually testing the original Discovered spreadsheet and verifying the website’s functionality. The automated tests used synthetic data. See the [acceptance checklist](REQUIREMENTS.md#acceptance-checklist) for the scope of each check.
