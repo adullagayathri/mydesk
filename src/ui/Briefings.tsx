@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Copy, Download, Mail } from 'lucide-react'
+import { Copy, Download, Mail, PenLine, RotateCcw } from 'lucide-react'
 import { downloadText, mailLink, type Draft, type Dispatch } from '../workspace/session'
 
 function download(drafts: Draft[], date: string) {
@@ -34,10 +34,10 @@ function Composer({ draft, dispatch }: { draft: Draft; dispatch: Dispatch }) {
     }
   }
   return <section className="preview">
-    <div className="row"><b>Draft for {generated.manager}</b>
+    <div className="row"><b><PenLine/> Draft for {generated.manager}</b>
       <button className="quiet" disabled={!edit.baseline} onClick={() => {
         if (confirm('Replace your edits with the latest generated draft?')) update({ to })
-      }}>Reset draft</button></div>
+      }}><RotateCcw/>Reset draft</button></div>
     {stale && <div className="notice" role="alert">Applications changed. Compare your edits with the current reminder before sharing.
       <details><summary>View latest draft</summary><div className="body">{generated.subject}{'\n\n'}{generated.body}</div></details>
       <button className="outline" onClick={() => update({ ...edit, baseline })}>I checked my edits</button>
@@ -60,7 +60,7 @@ function Composer({ draft, dispatch }: { draft: Draft; dispatch: Dispatch }) {
 export function Briefings({ drafts, date, dispatch }: { drafts: Draft[]; date: string; dispatch: Dispatch }) {
   const [key, setKey] = useState('')
   const selected = drafts.find(d => d.key === key) ?? drafts[0]
-  return <section>
+  return <section id="briefings">
     <div className="row"><h2>Manager briefings</h2>
       {!!selected && <button className="outline" disabled={drafts.some(d => !d.ready)} onClick={() => download(drafts, date)}><Download/>Download all drafts</button>}
     </div>
@@ -69,7 +69,7 @@ export function Briefings({ drafts, date, dispatch }: { drafts: Draft[]; date: s
         <aside>
           <small>{drafts.length} {drafts.length === 1 ? 'manager' : 'managers'}</small>
           {drafts.map(({ key, generated: draft, ready }) => <button key={key} aria-pressed={selected.key === key} onClick={() => setKey(key)}>
-            <span className="avatar">{draft.manager.split(' ').slice(0,2).map(s => s[0]).join('')}</span>
+            <span aria-hidden="true" className="avatar">{draft.manager.split(' ').slice(0,2).map(s => s[0]).join('')}</span>
             {draft.manager}{!ready && ' · Check draft'}<b>{draft.sourceRows.length}</b>
           </button>)}
           <p>Drafts only. You decide when to send in your email app.</p>

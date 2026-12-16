@@ -5,11 +5,7 @@ import type { Table } from '../processing/parseCsv'
 import { RecordActions } from './RecordActions'
 import { Briefings } from './Briefings'
 
-const labels = {
-  'Follow-up': 'Needs follow-up', Reviewed: 'Reviewed', Unassigned: 'Unassigned', Verification: 'Verification',
-  Within: 'Within timeframe', Closed: 'Closed',
-}
-const filters = Object.keys(labels) as Item['category'][]
+import { filters, labels, Navigation, Stats, Timeline } from './Overview'
 
 function RecordDetails({ entry, headers, dispatch, form }: { form?: Form; entry: Item; headers: string[]; dispatch: Dispatch }) {
   const { review, category } = entry
@@ -51,24 +47,24 @@ export function Dashboard({ report, dateControl, file, sample, sheet, switchShee
   function show(value: typeof filter, next = 0) {
     setFilter(value)
     setPage(next)
-    document.getElementById('records')?.scrollIntoView()
+    const records = document.getElementById('records')
+    records?.focus({ preventScroll: true })
+    records?.scrollIntoView()
   }
-  return <main className="dashboard">
+  return <main className="dashboard" id="overview">
+    <Navigation total={reviews.filter(r => r.needsFollowUp).length} done={reviewed.size}/>
+    <div className="desk">
     <div className="row"><div><small>MyDesk · {sample ? 'Sample review' : file}{sheet && ' · ' + sheet.name}</small><h1>Hiring review</h1></div>{dateControl}</div>
     {switchSheet && <button className="quiet" onClick={switchSheet}>Choose another worksheet</button>}
     <p className="coverage">Changes last until you refresh or start over. Your file and Discovered stay unchanged.</p>
     <p className="coverage">Only applications in this {sheet ? 'worksheet' : 'file'} were checked. Include older active applications in your export.</p>
     {report.warnings.map(w => <p key={w} className="notice">{w}</p>)}
     {!reviews.some(r => r.needsFollowUp) && <p className="notice">No follow-ups identified in this file. Check any unresolved records below.</p>}
-    <div className="stats">
-      {filters.map(key => <button className="card" key={key} onClick={() => show(key)}>
-        <span>{labels[key]}</span><strong>{items.filter(r => r.category === key).length}</strong>
-      </button>)}
-    </div>
+    <Stats items={items} show={show}/>
     {!!warnings.length && <button className="notice" onClick={() => show('Warnings')}>Source file warnings for {warnings.length} {warnings.length === 1 ? 'case' : 'cases'} →</button>}
     <Briefings drafts={drafts} date={report.reportDate} dispatch={dispatch}/>
     <datalist id="managerNames">{managers.map(name => <option key={name} value={name}/>)}</datalist>
-    <section id="records">
+    <section id="records" tabIndex={-1}>
       <div className="row"><h2>Application details</h2>
         <select aria-label="Filter applications" value={filter} onChange={e => show(e.target.value as typeof filter)}>
           <option value="All">All applications</option>
@@ -87,7 +83,8 @@ export function Dashboard({ report, dateControl, file, sample, sheet, switchShee
         <button className="outline" disabled={(current+1)*25>=visible.length} onClick={() => show(filter,current+1)}>Next</button>
       </div>}
     </section>
-    <section className="receipt card">
+    <Timeline items={items}/>
+    <section id="receipt" className="receipt card">
       <h2><FileCheck2/> Processing receipt</h2>
       <b>Original results · {file}{sheet && ' · ' + sheet.name}</b>
       <p>{filters.filter(key => key !== 'Reviewed').map(key => labels[key] + ' ' + reviews.filter(r => r.outcome === key).length).join(' · ')}</p>
@@ -97,5 +94,6 @@ export function Dashboard({ report, dateControl, file, sample, sheet, switchShee
       <p>{assignments.size} assigned here · {reviewed.size} reviewed · {items.filter(i => i.review.needsFollowUp && !i.completion).length} pending including unassigned</p>
       <p><ShieldCheck/> Processed in this browser. No email sent. Start over to clear this review.</p>
     </section>
+    </div>
   </main>
 }

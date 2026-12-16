@@ -3,6 +3,7 @@ import { CircleHelp, RotateCcw, X } from 'lucide-react'
 import sample from '../../fixtures/synthetic.csv?raw'
 import { todayLocal } from '../processing/dates'
 import { buildReport } from '../processing/report'
+import { Mark } from './Artwork'
 import { Home } from './Home'
 import { Dashboard } from './Dashboard'
 import './style.css'
@@ -75,13 +76,13 @@ export function App() {
   </label>
   return <div className={report?.ok ? 'workspace' : 'landing'}>
     <header><div className="bar">
-      <span className="logo" aria-label="MyDesk">mydesk<span>.</span></span>
+      <span className="logo"><Mark/>mydesk<span>.</span></span>
       {report?.ok || book ? <button className="outline" onClick={reset}><RotateCcw/>Start over</button>
-        : <button className="quiet" onClick={() => help.current?.showModal()}><CircleHelp/>How it works</button>}
+        : <button className="outline" onClick={() => help.current?.showModal()}><CircleHelp/>How it works</button>}
     </div></header>
     <dialog ref={help} aria-labelledby="guide">
       <button className="quiet close" aria-label="Close" onClick={() => help.current?.close()}><X/></button>
-      <h2 id="guide">How it works</h2>
+      <Mark/><h2 id="guide">How it works</h2>
       <p>1. Export all active applications from Discovered, including older ones. MyDesk can only check rows in the CSV or chosen Excel worksheet.</p>
       <p>2. Choose a review date. MyDesk checks for 2 days in Assessment Completed, 3 in Interview Requested and more than 7 in other active stages.</p>
       <p>3. Check warnings and correct any issues in Discovered. Copy drafts into your email app when ready. Nothing is sent automatically.</p>
@@ -92,7 +93,7 @@ export function App() {
         sheet={typeof upload.csv === 'string' ? undefined : upload.csv.sheet}
         switchSheet={book ? () => { if (allowReset()) setUpload(undefined) } : undefined} file={upload.name} sample={upload.sample} dateControl={dateControl}/> :
       book ? <main className="picker card">
-        <h2>Choose a worksheet</h2>
+        <Mark/><h1>Choose a worksheet</h1>
         <p>{book.name} · Choose the sheet containing all active applications.</p>
         {book.sheets.map(sheet => <div className="sheet" key={sheet.name}>
           <div><b>{sheet.name}</b>

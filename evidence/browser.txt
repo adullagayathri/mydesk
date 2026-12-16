@@ -1,0 +1,50 @@
+axe home []
+axe help []
+axe dashboard []
+Help, Escape and dashboard width checks 320–1360 passed
+axe assignment []
+axe reviewed []
+12000 XLSX upload to picker ms 304 select to receipt ms 493
+axe picker []
+12000 CSV upload to receipt ms 408
+axe mobile-dashboard []
+axe unresolved only []
+Unresolved-only drop, closed-only file and plain text rendering passed
+Browser 159.0.8154.59 elapsed ms 11052
+Desktop + mobile production checks passed [
+  [ 'GET', 'http://127.0.0.1:4173/' ],
+  [ 'GET', 'http://127.0.0.1:4173/assets/index-vS6ArZoa.js' ],
+  [ 'GET', 'http://127.0.0.1:4173/assets/index-Bmo2VeV_.css' ],
+  [
+    'GET',
+    'http://127.0.0.1:4173/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2'
+  ],
+  [
+    'GET',
+    'http://127.0.0.1:4173/assets/instrument-serif-latin-400-normal-DnYpCC2O.woff2'
+  ],
+  [
+    'GET',
+    'http://127.0.0.1:4173/assets/instrument-serif-latin-400-italic-DKMiL14s.woff2'
+  ],
+  [ 'GET', 'http://127.0.0.1:4173/assets/excel.worker-CTc8cBCW.js' ],
+  [ 'GET', 'http://127.0.0.1:4173/assets/excel.worker-CTc8cBCW.js' ],
+  [ 'GET', 'http://127.0.0.1:4173/' ],
+  [ 'GET', 'http://127.0.0.1:4173/assets/index-vS6ArZoa.js' ],
+  [ 'GET', 'http://127.0.0.1:4173/assets/index-Bmo2VeV_.css' ],
+  [
+    'GET',
+    'http://127.0.0.1:4173/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2'
+  ],
+  [
+    'GET',
+    'http://127.0.0.1:4173/assets/instrument-serif-latin-400-normal-DnYpCC2O.woff2'
+  ],
+  [
+    'GET',
+    'http://127.0.0.1:4173/assets/instrument-serif-latin-400-italic-DKMiL14s.woff2'
+  ]
+]
+real 11.35
+user 4.19
+sys 0.82

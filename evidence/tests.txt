@@ -1,0 +1,16 @@
+
+> mydesk@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 [project root]
+
+
+ Test Files  7 passed (7)
+      Tests  82 passed (82)
+   Start at  02:18:17
+   Duration  408ms (transform 151ms, setup 0ms, import 271ms, tests 317ms, environment 0ms)
+
+real 0.63
+user 1.29
+sys 0.18

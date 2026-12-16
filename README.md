@@ -1,20 +1,83 @@
 # MyDesk
 
-**Your Monday, handled.** The wordmark is **mydesk.**
+**Your Monday, handled.**
 
-## Weekly review
+MyDesk helps an office manager review a weekly Discovered export, identify applications that may need attention and prepare one email per hiring manager. The customer described a two-hour Monday review. Time savings have not been measured.
 
-1. Export all active applications from Discovered, including older ones. Choose a review date and drop the CSV onto the homepage. For Excel, choose the correct worksheet when prompted. **Try sample data** uses 15 November 2026.
-2. Select a summary count and expand an application. Inspect warnings and source records. For an unassigned application, choose a manager or type a new name and click **Assign manager**. To reverse it, open that record and click **Undo assignment**.
-3. Mark a reminder reviewed to remove it from pending drafts. Choose a reason. **Other** requires a note. Notes stay private. Open **Reviewed** to reopen a reminder.
-4. Select a manager and check the generated message. Type the manager's own address, edit the draft and choose **Open in email app**. Review and send in that app. For long drafts, copy the subject and body or download all pending drafts in a single MyDesk-drafts-YYYY-MM-DD.txt file.
-5. When applications change, untouched fields update. For a manually edited draft, compare the latest text, correct your edits and acknowledge the change, or reset the draft. A manager with no pending reminders disappears until there is a reminder again.
-6. Compare current session totals with original results in the receipt. MyDesk does not modify the file or Discovered. Make permanent corrections in Discovered. Refreshing or closing the tab clears the review. A date change, worksheet switch or reset requests confirmation when work would be lost.
+**Development is frozen. Synthetic tests passed. The original customer dataset has not been verified.** The customer still needs to confirm export coverage, status meanings, timing rules and recipient ownership before relying on the results.
 
-## Development and deployment
+[Setup](#local-setup) · [Test evidence](evidence/REPORT.md) · [Known limits](TESTING.md) · [GitHub Pages demo](DEPLOYMENT.md) · [Requirements](REQUIREMENTS.md)
 
-Use Node 24 and npm. Run `npm ci`, then `npm run dev`. Use `npm test` and `npm run build` before release. The lockfile pins the [official SheetJS distribution](https://cdn.sheetjs.com/) with an integrity hash. Installation requires access to npm and the SheetJS CDN. Runtime assets are local.
+![MyDesk hiring review using fictional applications](evidence/dashboard.png)
 
-Serve the contents of **dist/** over HTTPS on a static host, preserving the assets directory and JavaScript MIME types. Do not publish the project directory or real exports. Relative asset URLs support a subfolder. Opening index.html directly from disk can prevent module and worker loading. Run `npm run preview -- --host 127.0.0.1` for a local production preview. This server is for testing only.
+## Try the sample
 
-See [test and release notes](TESTING.md), [requirements](REQUIREMENTS.md) and [fixture expectations](fixtures/expected.md).
+Open MyDesk and select **Try sample data**. It uses [43 fictional records](fixtures/synthetic.csv) and a fixed review date of **15 November 2026**. Manually importing the same file defaults to the browser's current date, so select the fixed date to reproduce these results.
+
+| Original outcome | Cases |
+|---|---:|
+| Needs follow-up | 12 |
+| Unassigned | 1 |
+| Verification | 9 |
+| Within timeframe | 7 |
+| Closed | 3 |
+| **Total** | **32** |
+
+The other 11 rows are retained within case histories. The sample has **13 follow-ups** including one without a manager. Jo Park and Sam Bell each start with six reminders. See [expected results for every source row](fixtures/expected.md).
+
+## Monday workflow
+
+1. **Export all active applications**, including older ones. A new-applicants-only report can miss the very cases you need. Choose the review date and open a CSV or Excel file. Select one eligible worksheet if prompted.
+2. **Check the receipt and warnings.** Expand a record to inspect its source rows. Resolve conflicts in Discovered, then export again. For an unassigned case, choose an existing manager or type a name. Undo the assignment from that application if necessary.
+3. **Review pending reminders.** Mark a follow-up reviewed and choose a reason. Other requires a nonblank note. Notes stay out of generated emails. Reopen an item from Reviewed to return it to the pending list.
+4. **Check each briefing.** Confirm the recipient independently. Edit the subject and message, then copy, download all drafts or open the prepared message in your email app. MyDesk does not send it. If the application list changes, compare the current draft with your edits before acknowledging or resetting them.
+5. **Finish the review.** Compare session progress with the original receipt. Make permanent updates in Discovered. Start over to clear the session. Refreshing or closing the tab loses work. Changing the review date, switching sheets or starting over prompts for confirmation when there are session changes.
+
+## What the report means
+
+CSV is the primary input. Excel support covers XLSX, XLS and XLSM. Column order is flexible. Required headers are **Candidate Name**, **Job Title**, **Status** and **Status Date**. Include **Email** for matching and **Hiring Manager** for assignment. Missing values can produce warnings even when the headers exist. Assessment Score has no role in decisions.
+
+| Recorded status | Calendar-day rule |
+|---|---|
+| Assessment Completed | At least 2 days |
+| Interview Requested | At least 3 days |
+| New candidate, Send Assessment, Interview Scheduled, Offer Sent | More than 7 days |
+| Hired, Rejected, Withdrawn | Exclude if reliable |
+| Unknown status or unreliable date | Verify in Discovered |
+
+These rules flag time in a recorded stage. They cannot establish whether a call occurred or an interview was booked. Text dates accept YYYY-MM-DD, US MM/DD/YYYY and English dates such as 12 Nov 2026. Excel dates use the workbook's date system.
+
+A matching email and job can link rows. Consistent histories use the latest date. Missing email or job title keeps records separate. Different jobs stay separate. Different emails with the same name and job trigger a warning. Conflicting identities, backward transitions and disputed ownership on the latest date require verification. See [the full rules](REQUIREMENTS.md).
+
+## Local setup
+
+Use the tested environment of Node.js 24.24.0 and npm 11.21.3, or verify your own environment with the commands below. Run them in the folder containing package.json. Installation uses the npm registry and the [SheetJS distribution](https://cdn.sheetjs.com/) pinned in package-lock.json.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local URL Vite prints. Stop it with Ctrl+C. To check the production build, run the following.
+
+```sh
+npm test
+npm run build
+npm run preview -- --host 127.0.0.1
+```
+
+Open the preview address, normally http://127.0.0.1:4173/. Serve the contents of `dist/` over HTTP locally or HTTPS when hosted. Opening index.html directly from disk can interfere with modules and the workbook worker. The [frozen ZIP](MyDesk-static.zip) contains the built site. No application server, account, API key or database setup is required.
+
+## Evidence and privacy
+
+- [Release evidence](evidence/REPORT.md) maps the original acceptance checks to tests. [Testing notes](TESTING.md) cover reproduction, actual issues, limits and customer verification. The 12,000-row Chrome runs used generated data.
+- The application processes files in browser memory. The [Chrome run](evidence/browser.txt) recorded only local asset requests. Clipboard copies, downloads and messages opened in another application are outside MyDesk's control.
+- Keep real exports, drafts, support screenshots and private logs out of Git. The [repository review](HANDOFF.md) describes what was checked.
+
+## Future improvements and reuse across 200 customers
+
+This is a rollout proposal. No 200-customer deployment or concurrency test has taken place.
+
+Keep one versioned build and the shared processing engine. Start with a small pilot. For each customer, validate a sanitized export, agree on expected outcomes and check one Monday review against a manual review. Record mismatches and review time before expanding in batches.
+
+If workflows differ, introduce validated customer profiles for column aliases, status mappings, thresholds, date conventions and templates. Keep applicant data and recipient lists out of public builds. Maintain a synthetic regression fixture per profile. Prefer stable application and manager IDs when available. Track release versions, provide a rollback path and use hosting approved for the intended customer access model.

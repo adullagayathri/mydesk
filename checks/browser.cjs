@@ -3,6 +3,7 @@ const { chromium } = require('playwright-core')
 const assert = require('node:assert/strict')
 const xlsx = require('xlsx')
 const fs = require('node:fs')
+const started = performance.now()
 const origin = 'http://127.0.0.1:4173'
 
 function largeBook() {
@@ -10,7 +11,7 @@ function largeBook() {
   const add = (name, rows) => xlsx.utils.book_append_sheet(book, xlsx.utils.aoa_to_sheet(rows), name)
   add('Overview', [['Notes']])
   const header = ['Candidate Name','Email','Job Title','Hiring Manager','Status','Status Date']
-  add('Team', [['Export'],[],header,...Array.from({ length:10000 }, (_,i) =>
+  add('Team', [['Export'],[],header,...Array.from({ length:12000 }, (_,i) =>
     ['Example '+i,i+'@example.com','Dispatcher','Pat','New candidate',46000])])
   add('Other branch',[header,['Jane','test@example.com','Dispatcher','Pat','Offer Sent',46000]])
   return { name: 'testing.xlsx', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
@@ -19,7 +20,7 @@ function largeBook() {
 
 async function check(browser) {
   const p = await browser.newPage({ viewport:{ width:1360,height:880 }, permissions:['clipboard-read','clipboard-write'] })
-  p.setDefaultTimeout(12000)
+  p.setDefaultTimeout(30000)
   const errors = [], requests = []
   p.on('pageerror',e=>errors.push(e.message))
   p.on('request',r=>requests.push([r.method(),r.url()]))
@@ -34,10 +35,50 @@ async function check(browser) {
     await field('Email body').waitFor()
   }
   await p.goto(origin, {waitUntil:'networkidle'})
+  const shot = async name => {
+    await p.waitForTimeout(720)
+    await fits()
+    await p.screenshot({path:'evidence/'+name+'.png'})
+  }
+  await shot('home')
+  const scans = []
+  async function scan(name) {
+    if (!await p.evaluate(()=>!!window.axe)) await p.addScriptTag({path:require.resolve('axe-core/axe.min.js')})
+    const result = await p.evaluate(async()=>{
+      const {violations,incomplete,passes} = await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})
+      return { version:axe.version, passes:passes.length, incomplete:incomplete.map(i=>i.id),
+        violations:violations.map(v=>[v.id,v.nodes.map(n=>[n.target,n.failureSummary])]) }
+    })
+    scans.push({ name,...result })
+    fs.writeFileSync('evidence/accessibility.json',JSON.stringify(scans,null,2))
+    console.log('axe',name,result.violations.map(v=>v[0]))
+  }
+  await scan('home')
+  for(const width of [320,375,600,768,920,1024,1360]) {
+    await p.setViewportSize({width,height:880})
+    await fits()
+  }
+  await click('How it works')
+  await p.getByRole('dialog').waitFor()
+  await scan('help')
+  await p.keyboard.press('Escape')
+  await p.getByRole('dialog').waitFor({state:'hidden'})
   await start()
+  await shot('dashboard')
+  await scan('dashboard')
+  await p.emulateMedia({ reducedMotion:'reduce' })
+  for(const width of [320,375,600,768,920,1024,1360]){
+    await p.setViewportSize({width,height:880})
+    await fits()
+  }
+  console.log('Help, Escape and dashboard width checks 320–1360 passed')
+  await p.setViewportSize({width:1360,height:880})
+  const receipt = await p.locator('#receipt p').first().innerText()
+  assert.match(receipt,/Needs follow-up 12.*Unassigned 1.*Verification 9.*Within timeframe 7.*Closed 3/)
   const before = requests.length
   await click(/Unassigned/)
   await p.locator('summary').first().click()
+  await scan('assignment')
   await p.locator('input[list]').filter({visible:true}).fill('Sam Bell')
   await click('Assign manager')
   await p.locator('aside button').filter({hasText:'Sam Bell'}).click()
@@ -45,6 +86,9 @@ async function check(browser) {
   await field('Manager email').fill('manager@example.org')
   await field('Email body').fill('Edited reminder')
   await field('Subject').fill('Review & reply')
+  await click('Copy subject')
+  await p.getByText('Subject copied').waitFor()
+  assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),'Review & reply')
   await click('Copy email')
   await p.getByText('Email copied').waitFor()
   assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),'Edited reminder')
@@ -61,10 +105,18 @@ async function check(browser) {
   await record.locator('summary').click()
   assert.equal(await record.locator('textarea').inputValue(),'private note')
   await click('Mark reviewed')
+  await p.locator('.timeline').getByText(/Gus Hill/).waitFor()
+  await p.getByText('1 of 13 follow-ups reviewed').waitFor()
+  assert.equal(await p.locator('#receipt p').first().innerText(), receipt)
+  assert.match(await p.locator('#receipt').innerText(), /1 assigned here.*1 reviewed.*12 pending/)
+  await p.locator('#activity').scrollIntoViewIfNeeded()
+  await shot('activity')
+  await scan('reviewed')
   assert(await button('Download all drafts').isDisabled())
   await click(/Reviewed/)
   await p.locator('.records summary').first().click()
   await click('Reopen follow-up')
+  await p.getByText('0 of 13 follow-ups reviewed').waitFor()
   assert.equal(await field('Email body').inputValue(),'Edited reminder')
   const download = p.waitForEvent('download')
   await click('Download all drafts')
@@ -87,22 +139,42 @@ async function check(browser) {
   await fits()
   await file.setInputFiles({name:'bad.xlsx',mimeType:'application/octet-stream',buffer:Buffer.from('bad')})
   await p.getByRole('alert').waitFor()
-  await file.setInputFiles(largeBook())
+  await shot('mobile-error')
+  const big = largeBook()
+  const excelStart = performance.now()
+  await file.setInputFiles(big)
   await p.getByText('Choose a worksheet').waitFor()
   await fits()
   assert.equal(await button('Review sheet').count(),2)
+  const picked = performance.now()
   await button('Review sheet').first().click()
-  await p.getByText(/10000 source rows/).waitFor()
+  await p.getByText(/12000 source rows/).waitFor()
   await fits()
+  const measured = performance.now()
+  console.log('12000 XLSX upload to picker ms',Math.round(picked-excelStart),'select to receipt ms',Math.round(measured-picked))
+  assert.equal((await field('Email body').inputValue()).match(/Dispatcher/g).length,12000)
   await click('Next')
   await p.locator('.records summary').first().click()
   await p.getByText('Team · Excel row 29').waitFor()
   await fits()
   await click('Choose another worksheet')
+  await scan('picker')
   await button('Review sheet').last().click()
   await p.getByText(/1 source row/).waitFor()
   await click('Start over')
+  await shot('mobile-home')
+  const records = Array.from({length:12000},(_,i)=>[i+' Test','person'+i+'@example.org','Driver','Pat','New candidate','2025-01-01'].join(','))
+  const largeCSV = Buffer.from(['Candidate Name,Email,Job Title,Hiring Manager,Status,Status Date',...records].join('\n'))
+  const csvStart = performance.now()
+  await file.setInputFiles({name:'large.csv',mimeType:'text/csv',buffer:largeCSV})
+  await p.getByText(/12000 source rows/).waitFor()
+  console.log('12000 CSV upload to receipt ms', Math.round(performance.now()-csvStart))
+  assert.equal((await field('Email body').inputValue()).match(/Driver/g).length,12000)
+  await click('Start over')
   await file.setInputFiles('fixtures/synthetic.csv')
+  await p.getByText('Manager briefings').waitFor()
+  await shot('mobile-dashboard')
+  await scan('mobile-dashboard')
   await click(/Unassigned/)
   await p.locator('.records summary').first().click()
   await p.locator('input[list]').filter({visible:true}).fill('New Manager')
@@ -113,14 +185,40 @@ async function check(browser) {
   const gus = p.locator('.records details').filter({hasText:'Gus Hill'})
   await gus.locator('summary').click()
   await click('Undo assignment')
+  p.once('dialog', d=>d.accept())
+  await click('Start over')
+  const drag = await p.evaluateHandle(()=>{
+    const dt=new DataTransfer()
+    dt.items.add(new File(['Candidate Name,Job Title,Status,Status Date\nTest,Test,Unknown,2025-01-01'], 'unresolved.csv',{type:'text/csv'}))
+    return dt
+  })
+  await p.locator('.drop').dispatchEvent('drop',{dataTransfer:drag})
+  await p.getByText(/No follow-ups identified in this file/).waitFor()
+  await p.getByText(/No pending manager reminders/).waitFor()
+  await p.getByText(/Only applications in this file/).waitFor()
+  await scan('unresolved only')
+  await click('Start over')
+  await file.setInputFiles({name:'safe.csv',mimeType:'text/csv',buffer:Buffer.from('Candidate Name,Job Title,Status,Status Date,Hiring Manager\n<img src=x>,Test,Hired,2025-01-01,Pat')})
+  await p.getByText(/No follow-ups identified in this file/).waitFor()
+  await p.locator('.records summary').click()
+  assert.equal(await p.locator('.records img').count(),0)
+  assert.match(await p.locator('.records summary').innerText(),/<img src=x>/)
+  console.log('Unresolved-only drop, closed-only file and plain text rendering passed')
   await p.reload({waitUntil:'networkidle'})
   await button('Try sample data').waitFor()
   assert.deepEqual(await p.evaluate(async()=>[localStorage.length,sessionStorage.length,(await indexedDB.databases()).length]),[0,0,0])
   assert(requests.every(([method,url])=>method==='GET' && url.startsWith(origin+'/') && !url.includes('?')))
   assert.deepEqual(errors,[])
+  assert.deepEqual(scans.flatMap(s=>s.violations),[])
+  console.log('Browser',browser.version(),'elapsed ms',Math.round(performance.now()-started))
   console.log('Desktop + mobile production checks passed', requests)
 }
 ;(async()=>{
+  let server
+  if (!await fetch(origin).then(r=>r.ok).catch(()=>false)) {
+    const {preview} = await import('vite')
+    server = await preview({preview:{host:'127.0.0.1',port:4173,strictPort:true}})
+  }
   const browser=await chromium.launch({channel:'chrome',headless:true})
-  try { await check(browser) } finally { await browser.close() }
+  try { await check(browser) } finally { await browser.close(); server?.httpServer.close() }
 })()
