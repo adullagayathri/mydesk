@@ -4,11 +4,11 @@ The [Pages workflow](.github/workflows/pages.yml) runs on pushes to `main` and c
 
 ## One-time configuration
 
-1. Run `gh api user --jq .login` and verify the result is `gayathriadulla` before creating the repository or pushing. Connect this existing Git history to the public repository at `https://github.com/gayathriadulla/mydesk`. Keep private exports, credentials and local logs outside Git. A public repository exposes the source and history as well as the site.
+1. Run `gh api user --jq .login` and verify the result is `adullagayathri` before creating the repository or pushing. Connect this existing Git history to the public repository at `https://github.com/adullagayathri/mydesk`. Keep private exports, credentials and local logs outside Git. A public repository exposes the source and history as well as the site.
 2. Open **Settings → Pages → Build and deployment** in the repository. Choose **GitHub Actions** as the source. The workflow is already in the repository. No publishing branch, separate repository or ZIP upload is needed.
 3. Push the reviewed `main` branch or manually run the workflow. If the first push preceded Pages configuration, rerun it after enabling Pages.
 4. Check the build and deploy jobs in **Actions**. The build installs locked dependencies on Node 24, runs the synthetic suite, builds with Vite and uploads only `dist/`. The deploy job uses the GitHub Pages environment and GitHub-provided credentials. The separate Chrome test suite is documented in [TESTING.md](TESTING.md).
-5. Follow the deployment URL in the successful run or **Settings → Pages → Visit site**. The expected public project address is `https://gayathriadulla.github.io/mydesk/`. Use the published URL as the source of truth.
+5. Follow the deployment URL in the successful run or **Settings → Pages → Visit site**. The expected public project address is `https://adullagayathri.github.io/mydesk/`. Use the published URL as the source of truth.
 
 ## Verify after publishing
 
