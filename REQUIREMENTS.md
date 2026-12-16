@@ -1,4 +1,4 @@
-# Weekly hiring follow-up
+# MyDesk · Weekly hiring follow-up
 
 ## Definition of done
 
@@ -39,7 +39,7 @@ Identical repeat applications for the same job cannot be distinguished without a
 
 ## Results and drafts
 
-Show one outcome per resolved application or verification group. Verification takes priority, then Closed, then Unassigned for active applications without a manager (show whether overdue), then Needs follow-up or Within timeframe. Show counts and allow inspection of each group. Account for every source row, including duplicates, without counting historical rows as separate applications.
+Show one outcome per resolved application or verification group. Verification takes priority, then Closed, then Unassigned for active applications without a manager (show whether follow-up is needed), then Needs follow-up or Within timeframe. Show counts and allow inspection of each group. Account for every source row, including duplicates, without counting historical rows as separate applications.
 
 Only Needs follow-up enters drafts. Each draft includes a subject, manager greeting and one entry per application with candidate name, job, recorded status, days in status and suggested action. Support copying the subject and body and downloading a plain-text draft. Keep warnings visible even when no drafts are generated. Say “No follow-ups identified in this file” when applicable.
 
@@ -68,13 +68,21 @@ Use 15 Nov 2026 as the report date unless specified. Use separate applications f
 | Same email and job, repeated stage or forward stages dated Nov 1 and Nov 12, newest row first | Use Nov 12 once, show both rows and explain selection |
 | Same group with a backward step, same-day status conflict, latest-date manager conflict or unreliable older date | One verification case per group, no draft entry |
 | Active followed by Rejected, Hired or Withdrawn | Closed, no reminder. Reverse order requires verification |
-| Equivalent rows differing only in score, or file without score column | Same outcome and one entry if overdue |
+| Equivalent rows differing only in score, or file without score column | Same outcome and one entry if follow-up is needed |
 | Same name and job with different emails | Keep separate with warnings, both eligible |
 | Changed manager on a newer reliable date | Use only the latest owner |
-| Same email with two overdue jobs under one manager | One draft with two entries |
-| Two overdue rows without email | Evaluate separately with warnings, no merging |
-| Missing manager on overdue row | Unassigned with delay shown. An invalid date takes priority and sends it to Verification |
+| Same email with two jobs needing follow-up under one manager | One draft with two entries |
+| Two rows needing follow-up without email | Evaluate separately with warnings, no merging |
+| Missing manager on a row needing follow-up | Unassigned with delay shown. An invalid date takes priority and sends it to Verification |
 | Mixed file with two managers, closed rows and conflicts | Separate drafts contain only each manager's eligible applications. All rows traceable |
 | No eligible rows but unresolved cases | Show verification count and coverage reminder alongside empty result |
 | Quoted names, reordered headers, missing Status Date header | Quoted names and reordered headers work. Missing Status Date blocks drafts with guidance |
 | Copy, download, reset and inspect network traffic | Draft text matches preview, reset clears the page and no applicant data leaves the browser through the site |
+
+## Session workspace and Excel
+
+CSV remains primary. Accept XLSX, XLS and XLSM locally with worksheet eligibility checks. Preserve worksheet name, physical row, raw numeric date and source history. Apply the same processing rules to the chosen worksheet.
+
+Keep original processing counts and session progress separate. Assignment, undo, review with reason, reopening and draft edits never change the source. Other requires a nonblank private note. Confirm destructive resets including changing the report date after work begins. No persistent application storage.
+
+Refresh untouched drafts automatically. Preserve manual edits and require reconciliation before exporting a changed draft. Copy, download and user-initiated email app handoff use current drafts. Do not infer manager addresses from candidate email. No automatic sending.

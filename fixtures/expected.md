@@ -1,4 +1,4 @@
-# Weekly review test for synthetic.csv
+# MyDesk · Weekly review test for synthetic.csv
 
 Set the report date to **15 November 2026** before comparing results. The date is fixed even though it falls on a Sunday. Row 1 is Ava, the first data row. Add one for spreadsheet line numbers. Ranges include both endpoints. Days refer to the selected status date. A dash means the case needs verification or is closed.
 
@@ -12,7 +12,7 @@ Set the report date to **15 November 2026** before comparing results. The date i
 | 4 | Dee Ray | Follow-up | 3 | Interview request at threshold |
 | 5 | Eli West | Within | 7 | New candidate at 7 days |
 | 6 | Fay Cole | Follow-up | 8 | New candidate over 7 days |
-| 7 | Gus Hill | Unassigned | 3 | Interview request overdue, no manager or draft |
+| 7 | Gus Hill | Unassigned | 3 | Interview request needs follow-up, no manager or draft |
 | 8 | Hana Yu | Verification | — | Missing date |
 | 9 | Ian May | Verification | — | Impossible date takes priority over missing manager. Show both problems |
 | 10 | Jia Lin | Verification | — | Future date |

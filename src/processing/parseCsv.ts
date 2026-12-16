@@ -8,7 +8,7 @@ export const activeStages = [
 export const closedStatuses = ['Rejected', 'Hired', 'Withdrawn',
 ] as const
 const statuses = [...activeStages, ...closedStatuses] as const
-const required = ['Candidate Name', 'Job Title', 'Status', 'Status Date'] as const
+export const required = ['Candidate Name', 'Job Title', 'Status', 'Status Date'] as const
 const optional = ['Email', 'Hiring Manager'] as const
 type Column = typeof required[number] | typeof optional[number]
 
@@ -17,6 +17,7 @@ export const comparisonKey = (value: string) => clean(value).toLowerCase()
 
 export interface ApplicantRow {
   sourceRow: number // First record after the header is 1, including intervening blank rows.
+  worksheet?: { name: string; row: number; rawDate?: string }
   original: string[]
   name: string
   jobTitle: string
@@ -50,6 +51,10 @@ export function parseCsv(csv: string, reference = todayLocal()): ImportResult {
   // A final line ending is a record terminator, not an additional blank record.
   if (/[\r\n]$/.test(csv) && data.at(-1)?.length === 1 && data.at(-1)?.[0] === '') data.pop()
   const headers = data.shift() ?? []
+  return parseTable({ headers, data }, reportDate)
+}
+
+export function inspectHeaders(headers: string[]) {
   const keys = headers.map(comparisonKey)
   const columns = new Map<Column, number>()
   const problems: string[] = []
@@ -64,6 +69,19 @@ export function parseCsv(csv: string, reference = todayLocal()): ImportResult {
       ? 'No Email column. Rows will stay separate and reminders may repeat.'
       : 'No Hiring Manager column. Active applications will be unassigned.')
   }
+  return { columns, problems, warnings }
+}
+
+export interface Table {
+  headers: string[]
+  data: string[][]
+  sheet?: { name: string; headerRow: number; rawDates: Record<number, string> }
+}
+
+export function parseTable({ headers, data, sheet }: Table, reference = todayLocal()): ImportResult {
+  const reportDate = normalizeDate(reference)
+  if (!reportDate) return { ok: false, errors: ['Choose a valid report date.'] }
+  const { columns, problems, warnings } = inspectHeaders(headers)
   if (problems.length) return { ok: false, errors: problems }
 
   const rows: ApplicantRow[] = []
@@ -94,7 +112,8 @@ export function parseCsv(csv: string, reference = todayLocal()): ImportResult {
     if (!email && columns.has('Email')) {
       notices.push((address ? 'Invalid email.' : 'Missing email.') + ' Kept separately. Reminders may repeat.')
     }
-    rows.push({ sourceRow, original, name, jobTitle, manager, email, status, statusDate,
+    const worksheet = sheet && { name: sheet.name, row: sheet.headerRow + sourceRow, rawDate: sheet.rawDates[sourceRow] }
+    rows.push({ sourceRow, worksheet, original, name, jobTitle, manager, email, status, statusDate,
       verification, warnings: notices })
   })
   if (!rows.length) warnings.push('No application records found in this file.')

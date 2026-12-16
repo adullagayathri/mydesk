@@ -18,7 +18,7 @@ test('every documented outcome and waiting time matches the fixture', () => {
     return [parseInt(range), outcome, days === '—' ? null : Number(days)]
   })
   expect(actual).toEqual(target)
-  expect(report.reviews.filter(r => r.overdue)).toHaveLength(13)
+  expect(report.reviews.filter(r => r.needsFollowUp)).toHaveLength(13)
 })
 
 test('draft membership and wording reflect the latest owners and recorded statuses', () => {
@@ -61,4 +61,14 @@ test('changing report date revalidates records across daylight saving time', () 
   expect(run(text, '2026-03-09').drafts).toEqual([])
   expect(run(text, '2026-03-10').drafts[0].body).toContain('Interview Requested for 3 days')
   expect(buildReport('bad header').ok).toBe(false)
+})
+
+test('each active stage has a distinct action for the manager', () => {
+  const actions = new Map(report.reviews.filter(r => r.needsFollowUp)
+    .map(r => [r.application.selected?.status, r.action]))
+  expect(actions.size).toBe(6)
+  expect(new Set(actions.values()).size).toBe(6)
+  expect(actions.get('Offer Sent')).toContain('deadline')
+  expect(actions.get('Interview Scheduled')).toContain('record the outcome')
+  expect(actions.get('Send Assessment')).toContain('invitation')
 })

@@ -5,3 +5,8 @@ coverage/
 .DS_Store
 *.csv
 !fixtures/synthetic.csv
+
+*.xlsx
+*.xls
+*.xlsm
+MyDesk-drafts-*.txt

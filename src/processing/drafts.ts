@@ -24,7 +24,7 @@ export function createDrafts(reviews: readonly Review[], reportDate: string) {
       sourceRows: entries.map(entry => entry.row),
       subject: 'Weekly hiring review — ' + count + (count === 1 ? ' application' : ' applications') + ' — ' + reportDate,
       body: [
-        'Hi ' + manager + ',',
+        'Hi ' + manager.split(' ')[0] + ',',
         'Please review these applications based on their recorded status in Discovered as of ' + reportDate + '.',
         ...entries.map((entry, index) => (index + 1) + '. ' + entry.text),
         'Please update Discovered after reviewing them. Thank you!',
