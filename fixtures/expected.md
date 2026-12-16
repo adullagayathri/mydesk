@@ -47,6 +47,6 @@ Set the report date to **15 November 2026** before comparing results. The date i
 4. Compare preview, copied and downloaded text. Each entry gives name, job, status, days and action. Verify calls for assessment cases, check booking for interview requests and review next steps for other active stages. Never assert a missed call or unbooked interview. Scores must be absent.
 5. Repeat with rows reversed, comparing by application rather than row number. Repeat without Assessment Score. Decisions and draft membership must stay the same.
 
-## Separate customer check still required
+## Original spreadsheet
 
-This fictional file tests the agreed rules and provisional transition order. Import and test the original customer sample separately when available. Check actual headers, dates, stage order and repeated records against Discovered. Confirm the export includes a known older active application. A balanced row count cannot detect applicants omitted from the export.
+The project owner separately reported manual verification with the original Discovered spreadsheet. All row references and counts above belong only to the fictional fixture.

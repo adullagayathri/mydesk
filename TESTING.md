@@ -2,15 +2,13 @@
 
 See the [final verification report](evidence/REPORT.md) for measurements, acceptance coverage and open issues.
 
-## Customer verification still pending
+## Manual verification of the original spreadsheet
 
-All recorded results use fictional data. The 43-row CSV, workbooks generated from it and larger generated inputs are separate from the original customer export. The original customer file was unavailable for this review.
+The project owner reports manually testing the original Discovered spreadsheet and verifying the website’s functionality. No detailed results were supplied. The original file is excluded from the repository and automated tests.
 
-1. On an approved device, keep the original file outside the repository. Confirm the report date and export filters with the office manager. Find a known older active application in both the export and Discovered.
-2. Check the real headings, status labels, date conventions and whether Status Date records entry into the current stage. Confirm the 2-day, 3-day and more-than-7-day rules.
-3. Have the office manager prepare an independent list for that date. Reconcile every input row with a group or verification case, including repeat applications, closed records, manager changes and missing data.
-4. Compare each manager's draft membership, waiting times and proposed actions with that list. Verify actual recipient ownership, particularly shared names. Check the email handoff with fictional content before using private data.
-5. Record only anonymized totals, discrepancies, decisions and review time outside the public demo. Do not mark customer acceptance complete until the customer resolves the discrepancies.
+## Automated evidence
+
+The 43-row CSV, workbooks generated from it and larger test inputs are fictional. The [acceptance checklist](REQUIREMENTS.md#acceptance-checklist) distinguishes this evidence from the owner's manual check.
 
 ## Reproduction
 
@@ -39,4 +37,4 @@ These are development observations. The retained test outputs document the final
 - Use trusted, unlocked exports. Excel is limited to 20 MB per file, 30 seconds of worker time and 100,000 data rows or 2 million rectangular cells per sheet. These checks do not bound decompressed memory. All sheets are read locally. Very large files, drafts and synchronous CSV processing may slow the tab. Only one worksheet is reviewed at a time. Data should have a single header row. The reader uses cached formula results. Macro execution was not tested.
 - Numeric Excel status dates are interpreted as serial days, ignoring time of day. CSV dates accept year-month-day, US month/day/year and English day month year. A workbook without a date system flag uses the 1900 calendar.
 - An email address is typed manually. Manager names are assumed unique. The 2,000-character encoded link cutoff is conservative. Actual limits and availability depend on the configured email application. Link generation is tested without sending mail. Clipboard access needs HTTPS or localhost. Copies, downloaded files and mail drafts leave the browser session under user control.
-- The customer export, actual email application, physical mobile devices, other browsers and external hosting still require validation. Confirm older active applications appear and Status Date means entry into the current stage. The synthetic workbook cannot verify those assumptions.
+- The manual report did not specify the email client, devices, browsers, export filters or status date semantics. The synthetic tests cannot verify those customer-specific details.

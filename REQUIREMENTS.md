@@ -54,7 +54,15 @@ Only Needs follow-up enters drafts. Each draft includes a subject, manager greet
 | Is the proposed stage order valid? Can applications reopen, move backward or change managers? | Allow dated reassignments and verify backward or reopened stages |
 | Can candidates apply twice to the same job? Are manager names unique? | Email plus job usually identifies an application and manager name identifies one recipient |
 
-## Acceptance checks
+## Acceptance checklist
+
+- [x] **Manual verification, original Discovered spreadsheet.** The project owner reports testing the original spreadsheet and verifying the website’s functionality. No counts, timings, itemized results or separate customer sign-off were provided.
+- [x] **Automated verification, synthetic data.** The [release report](evidence/REPORT.md) links to the local test results and Chrome checks. No automated test used the original customer file.
+- [ ] **Hosted site verification.** Check the deployed URL after GitHub Pages publishes the build.
+
+## Synthetic acceptance cases
+
+The table below defines expected behavior for the fictional inputs. It does not record individual findings from the manual check.
 
 Use 15 Nov 2026 as the report date unless specified. Use separate applications for boundary comparisons. Assume valid, assigned records unless stated otherwise.
 

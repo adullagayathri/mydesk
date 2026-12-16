@@ -6,9 +6,9 @@ Reviewed the original requirements at commit `ef6036c` against [the current agre
 
 - Missing identity values became warnings. Different usable emails for the same name and job stay separate. A later reliable manager assignment supersedes an earlier one. See the [reconciliation tests](src/processing/reconcile.test.ts).
 - Excel import and temporary workspace changes supplement the original CSV flow. [Excel parity](src/processing/excel.test.ts) and [session tests](src/workspace/session.test.ts) cover the additions.
-- The [original customer verification](TESTING.md#customer-verification-still-pending) is open. Production readiness, time savings and 200-customer use have not been established.
+- The project owner reported [manual verification](TESTING.md#manual-verification-of-the-original-spreadsheet) using the original Discovered spreadsheet. No manual counts or timings were provided. Time savings and 200-customer use have not been established.
 
-The working tree includes changes and untracked files beyond the last commit, including UI components and evidence. A checkout of that commit alone will not reproduce the release. Preserve the reviewed source, assets, checks and documentation together when recording the release. The [built ZIP](MyDesk-static.zip) is for static hosting. It does not contain the source project.
+Commit `41fe2cf` contains the frozen application and evidence. The [built ZIP](MyDesk-static.zip) contains the static site. GitHub Actions builds from source and publishes only the output directory.
 
 ## Freeze checks
 
@@ -32,4 +32,4 @@ Inspected the project file inventory, ignored export extensions, six reachable G
 - A local home directory path in [Vitest output](evidence/tests.txt) was replaced with `[project root]`. Test counts and timings were retained. Browser logs record local asset requests. The ZIP contains the fictional demo data bundled into the app.
 - Pattern checks cannot establish that arbitrary secrets or identifiers are absent. Review new files before any push. Keep real exports outside the project. Ignore rules do not protect a file already tracked by Git.
 
-No Git remote was configured when checked. No files were pushed and no hosting deployment was tested. See [GitHub Pages demo instructions](DEPLOYMENT.md).
+The checks above describe the local freeze. See [GitHub Actions and Pages deployment](DEPLOYMENT.md) for publishing and hosted verification.

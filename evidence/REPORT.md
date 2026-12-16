@@ -2,7 +2,7 @@
 
 The production build was tested on local Chrome 159.0.8154.59 with synthetic data. Node 24.24.0 and npm 11.21.3 were used. The processing and workspace logic were unchanged. The [static package](../MyDesk-static.zip) was checked for ZIP integrity and byte equality against dist. See [SHA-256](checksum.txt).
 
-**Customer acceptance remains pending.** None of the measurements below used the original customer export. The local project path in the test log was redacted. The [handoff](../HANDOFF.md) lists separate clean-install checks.
+**Separate manual check.** After this synthetic release run, the project owner reported testing the original Discovered spreadsheet and verifying the website’s functionality. None of the measurements below used the original customer export. The local project path in the test log was redacted. The [handoff](../HANDOFF.md) lists separate clean-install checks.
 
 ## Reproduce
 
@@ -57,4 +57,4 @@ Screenshots show the [home](home.png), [dashboard](dashboard.png), [review activ
 - Excel is limited to trusted unlocked workbooks. The worker timeout and file limits do not cap expanded archive memory. Formula caches can be stale. One worksheet is processed per review. Text CSV parsing and the final report run on the main thread. Very large drafts can block interaction. Repeated list filtering on edits and the shared dashboard component are maintainability and performance risks. No engine refactor was made.
 - The audit covers advisories known to npm, not all possible risks or the integrity of every third-party distribution. No penetration testing was performed. No backend, analytics, mail sending or permanent file updates are involved.
 - The mail link and recipient validation were tested in code and the enabled control was checked in Chrome. No real email client was launched. Clipboard and text file export were exercised. The 2,000-character cutoff can require copying instead. Edited text acknowledged by a user is not semantically checked for omitted or extra candidates.
-- The original customer export, external deployment, physical mobile devices, non-Chrome browsers, full keyboard traversal and assistive technologies remain unverified. Automated checks are not a WCAG certification.
+- This automated run did not cover the original customer export, external deployment, physical mobile devices, non-Chrome browsers, full keyboard traversal or assistive technologies. Automated checks are not a WCAG certification.
