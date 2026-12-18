@@ -2,7 +2,7 @@
 
 ## Definition of done
 
-Every Monday, the office manager can open the website, upload a Discovered CSV, review potential delays and copy or download one draft per hiring manager. She can trace every result to its source rows and see which records need attention outside the drafts. Corrections happen in Discovered, followed by a fresh export.
+Every Monday, the office manager can open the website, upload a Discovered CSV, review potential delays and copy or download one draft per hiring manager. She can trace every result to its source rows and see which records need attention outside the drafts. Confirmed session corrections can be used immediately. Permanent changes belong in Discovered.
 
 The first version processes the CSV in the browser. No login, database, automatic sending, candidate ranking or persistent applicant storage. Starting over clears the report and source rows from the page. Downloaded files remain on the user's device.
 
@@ -93,5 +93,7 @@ Use 15 Nov 2026 as the report date unless specified. Use separate applications f
 CSV remains primary. Accept XLSX, XLS and XLSM locally with worksheet eligibility checks. Preserve worksheet name, physical row, raw numeric date and source history. Apply the same processing rules to the chosen worksheet.
 
 Keep original processing counts and session progress separate. Assignment, undo, review with reason, reopening and draft edits never change the source. Other requires a nonblank private note. Confirm destructive resets including changing the report date after work begins. No persistent application storage.
+
+Allow reversible status, date and manager confirmations for eligible Verification records. Preserve original source rows, original receipt and warnings. Never infer a disputed stage or use a future date. Keep unresolved identity and structural conflicts in Verification. Apply the existing delay rules to the confirmed snapshot. Corrections are temporary and have no separate download. Retain unfinished inputs across filters. Require a fresh confirmation reason for a changed history choice or changed details in a disputed history. After correction or undo, clear the affected review reason and preserve private notes.
 
 Refresh untouched drafts automatically. Preserve manual edits and require reconciliation before exporting a changed draft. Copy, download and user-initiated email app handoff use current drafts. Do not infer manager addresses from candidate email. No automatic sending.

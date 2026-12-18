@@ -79,7 +79,7 @@ async function check(browser,date) {
         const guidance = await hint.innerText()
         if (v.outcome === 'Verification') {
           for (const reason of v.application.reasons) assert(guidance.includes(reason))
-          assert(guidance.includes('Upload a fresh export'))
+          assert(guidance.includes('Expand to resolve only if you know the details.'))
           const history = hint.locator('.stageHistory')
           if (v.application.sources.some(s=>s.sourceRow===5)) {
             assert.equal(await history.innerText(),'17 Nov 2026 · Interview Scheduled → 28 Nov 2026 · New candidate')

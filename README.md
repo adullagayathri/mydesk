@@ -8,7 +8,7 @@ MyDesk helps an office manager review a weekly Discovered export, identify appli
 
 **Follow-up revision verified on 18 December 2026.** The initial release recorded an owner-reported manual check and synthetic automated tests. The revised source explains draft exclusions and separates warnings from application totals. A [private-data acceptance check](CUSTOMER-CHECK.md) compared every application and both managers’ drafts on two dates. The frozen ZIP preserves the original release. GitHub Pages builds the current site from main.
 
-[Setup](#local-setup) · [Test evidence](evidence/REPORT.md) · [Known limits](TESTING.md) · [GitHub Actions and Pages](DEPLOYMENT.md) · [Requirements](REQUIREMENTS.md)
+[Setup](#local-setup) · [Correction evidence](evidence/session-corrections/README.md) · [Initial release evidence](evidence/REPORT.md) · [Known limits](TESTING.md) · [GitHub Actions and Pages](DEPLOYMENT.md) · [Requirements](REQUIREMENTS.md)
 
 ![MyDesk hiring review using fictional applications](evidence/dashboard.png)
 
@@ -27,12 +27,22 @@ Open MyDesk and select **Try sample data**. It uses [43 fictional records](fixtu
 
 The other 11 rows are retained within case histories. The sample has **13 follow-ups** including one without a manager. Jo Park and Sam Bell each start with six reminders. See [expected results for every source row](fixtures/expected.md).
 
+## Session corrections
+
+Expand a Verification record and select **Resolve issue**. For conflicting histories, choose a confirmed entry or enter different details and select why you trust them. Check the preview before confirming. If the stage or date is uncertain, cancel. A missing manager leaves an active application Unassigned. Conflicting names or misaligned columns require a corrected source export.
+
+You can switch filters and return to an unfinished correction. Changing the selected entry, stage, date or manager clears the previous confirmation reason. Applying or undoing a correction clears the unfinished review reason for that application and keeps your private notes. Select a fresh reason before marking it reviewed.
+
+Use **Corrected this session** to see original rows, confirmation times and changes. **Undo correction** goes back one step. Reopen a reviewed reminder before changing it. These changes last until reset or refresh. Update Discovered separately for future exports.
+
+An untouched draft refreshes automatically. If an edited draft is affected, open **View latest draft**, update your wording and select **I checked my edits**. Check names, stages, waiting times and requested actions. **Reset draft** replaces manual text with the new generated version after confirmation. Sharing through MyDesk stays blocked for an outdated draft, including the combined download. A manager who loses their last reminder keeps their edits separately for this session. Replace earlier copies, downloads and email drafts yourself.
+
 ## Monday workflow
 
 1. **Export all active applications**, including older ones. A new-applicants-only report can miss the very cases you need. Choose the review date and open a CSV or Excel file. Select one eligible worksheet if prompted.
-2. **Check exceptions.** Read the reason and next step under each application. Start with Verification and correct disputed details in Discovered. For Unassigned, expand the record to choose a manager for this session. Warnings flag details in the original file. Those applications already count toward the dashboard total.
+2. **Check exceptions.** Read the reason and next step under each application. In Verification, use **Resolve issue** only when you know the current status and date. Leave the manager blank if unknown. For Unassigned, expand the record to choose a manager for this session. Warnings flag details in the original file. Those applications already count toward the dashboard total.
 3. **Review pending reminders.** Progress includes reviewed applications, pending reminders ready for drafts and due reminders awaiting a manager. Assigning a due application moves it between the two pending counts without changing the total. Mark a follow-up reviewed and choose a reason. Other requires a nonblank note. Notes stay out of generated emails. Reopen an item from Reviewed to return it to the pending list.
-4. **Check each briefing.** Confirm the recipient independently. Edit the subject and message, then copy, download all drafts or open the prepared message in your email app. MyDesk does not send it. If the application list changes, compare the current draft with your edits before acknowledging or resetting them.
+4. **Check each briefing.** Confirm the recipient independently. Edit the subject and message, then copy, download all drafts or open the prepared message in your email app. MyDesk does not send it. If a draft’s applications or their details change, compare the current draft with your edits before acknowledging or resetting them.
 5. **Finish the review.** Compare session progress with the original receipt. Make permanent updates in Discovered. Start over to clear the session. Refreshing or closing the tab loses work. Changing the review date, switching sheets or starting over prompts for confirmation when there are session changes.
 
 ## What the report means
