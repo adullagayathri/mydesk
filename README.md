@@ -6,7 +6,7 @@
 
 MyDesk helps an office manager review a weekly Discovered export, identify applications that may need attention and prepare one email per hiring manager. The customer described a two-hour Monday review. Time savings have not been measured.
 
-**Development is frozen.** The project owner reports manually testing the original Discovered spreadsheet and verifying the website’s functionality. The automated tests used synthetic data. See the [acceptance checklist](REQUIREMENTS.md#acceptance-checklist) for the scope of each check.
+**Follow-up revision verified on 18 December 2026.** The initial release recorded an owner-reported manual check and synthetic automated tests. The revised source explains draft exclusions and separates warnings from application totals. A [private-data acceptance check](CUSTOMER-CHECK.md) compared every application and both managers’ drafts on two dates. The frozen ZIP preserves the original release. GitHub Pages builds the current site from main.
 
 [Setup](#local-setup) · [Test evidence](evidence/REPORT.md) · [Known limits](TESTING.md) · [GitHub Actions and Pages](DEPLOYMENT.md) · [Requirements](REQUIREMENTS.md)
 
@@ -30,8 +30,8 @@ The other 11 rows are retained within case histories. The sample has **13 follow
 ## Monday workflow
 
 1. **Export all active applications**, including older ones. A new-applicants-only report can miss the very cases you need. Choose the review date and open a CSV or Excel file. Select one eligible worksheet if prompted.
-2. **Check the receipt and warnings.** Expand a record to inspect its source rows. Resolve conflicts in Discovered, then export again. For an unassigned case, choose an existing manager or type a name. Undo the assignment from that application if necessary.
-3. **Review pending reminders.** Mark a follow-up reviewed and choose a reason. Other requires a nonblank note. Notes stay out of generated emails. Reopen an item from Reviewed to return it to the pending list.
+2. **Check exceptions.** Read the reason and next step under each application. Start with Verification and correct disputed details in Discovered. For Unassigned, expand the record to choose a manager for this session. Warnings flag details in the original file. Those applications already count toward the dashboard total.
+3. **Review pending reminders.** Progress includes reviewed applications, pending reminders ready for drafts and due reminders awaiting a manager. Assigning a due application moves it between the two pending counts without changing the total. Mark a follow-up reviewed and choose a reason. Other requires a nonblank note. Notes stay out of generated emails. Reopen an item from Reviewed to return it to the pending list.
 4. **Check each briefing.** Confirm the recipient independently. Edit the subject and message, then copy, download all drafts or open the prepared message in your email app. MyDesk does not send it. If the application list changes, compare the current draft with your edits before acknowledging or resetting them.
 5. **Finish the review.** Compare session progress with the original receipt. Make permanent updates in Discovered. Start over to clear the session. Refreshing or closing the tab loses work. Changing the review date, switching sheets or starting over prompts for confirmation when there are session changes.
 

@@ -85,7 +85,7 @@ export function App() {
       <Mark/><h2 id="guide">How it works</h2>
       <p>1. Export all active applications from Discovered, including older ones. MyDesk can only check rows in the CSV or chosen Excel worksheet.</p>
       <p>2. Choose a review date. MyDesk checks for 2 days in Assessment Completed, 3 in Interview Requested and more than 7 in other active stages.</p>
-      <p>3. Check warnings and correct any issues in Discovered. Copy drafts into your email app when ready. Nothing is sent automatically.</p>
+      <p>3. Check Verification for details to fix in Discovered. Choose managers under Unassigned. Warnings flag details in the original file and can appear in any group. Copy drafts into your email app when ready. Nothing is sent automatically.</p>
       <p>Start over or close the tab to clear the review. Downloads stay on your device.</p>
     </dialog>
     {report?.ok && upload ?

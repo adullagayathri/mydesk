@@ -56,8 +56,9 @@ Only Needs follow-up enters drafts. Each draft includes a subject, manager greet
 
 ## Acceptance checklist
 
-- [x] **Manual verification, original Discovered spreadsheet.** The project owner reports testing the original spreadsheet and verifying the website’s functionality. No counts, timings, itemized results or separate customer sign-off were provided.
-- [x] **Automated verification, synthetic data.** The [release report](evidence/REPORT.md) links to the local test results and Chrome checks. No automated test used the original customer file.
+- [x] **Manual verification, original Discovered spreadsheet.** The project owner reports testing the original spreadsheet and verifying the website’s functionality. That initial report supplied no counts, timings, itemized results or separate customer sign-off.
+- [x] **Automated verification, synthetic data.** The [release report](evidence/REPORT.md) links to the local test results and Chrome checks. The original release run used fictional inputs.
+- [x] **Follow-up verification, original export.** The [two-date comparison](CUSTOMER-CHECK.md) covers application routing, warnings, draft content and source records. It also checks that reasons and next steps appear before expansion and that applications with multiple issues count once across the dashboard groups.
 - [x] **Hosted smoke check, synthetic data.** After the [successful Pages deployment](https://github.com/adullagayathri/mydesk/actions/runs/49746323992), Chrome received HTTP 200 from [MyDesk](https://adullagayathri.github.io/mydesk/). The sample dashboard matched the expected category counts and two managers. Start over, worksheet selection and the receipt for a fictional Excel workbook worked without reported page errors.
 
 ## Synthetic acceptance cases

@@ -1,12 +1,16 @@
 # MyDesk test and release notes
 
-See the [final verification report](evidence/REPORT.md) for measurements, acceptance coverage and open issues.
+See the [initial release report](evidence/REPORT.md) for measurements, acceptance coverage and open issues.
 
 ## Manual verification of the original spreadsheet
 
-The project owner reports manually testing the original Discovered spreadsheet and verifying the website’s functionality. No detailed results were supplied. The original file is excluded from the repository and automated tests.
+The project owner reports manually testing the original Discovered spreadsheet and verifying the website’s functionality. No detailed results were supplied. The original file stays outside the repository. The initial automated checks used synthetic inputs.
 
-## Automated evidence
+## Follow-up with the original CSV
+
+See [customer acceptance and reproduction](CUSTOMER-CHECK.md) for the subsequent two-date run. The default suite runs 82 tests and skips six opt-in checks. With the original export supplied privately, all 88 passed. The [customer tests](checks/customer.test.js) check source membership, timing, exceptions and draft membership. The [Chrome check](checks/customer-browser.cjs) checks visible guidance, group counts, assignment, review, reopening, undo, progress totals, clipboard and downloaded drafts. Run it locally with a fresh private output directory. Never point it at the public evidence folder.
+
+## Synthetic evidence
 
 The 43-row CSV, workbooks generated from it and larger test inputs are fictional. The [acceptance checklist](REQUIREMENTS.md#acceptance-checklist) distinguishes this evidence from the owner's manual check.
 
