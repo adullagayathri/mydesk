@@ -250,3 +250,5 @@ textarea{resize:vertical;line-height:1.6;font-size:15px}
   *,*::before,*::after{transition:none!important;animation:none!important}
   button:hover,.sampleTile:hover .fan,.dateTile:hover .rays,.drop:hover .sheetArt{transform:none}
 }
+.correctionActions,.correctionHistory{margin:12px 0}
+.records .corrected{grid-column:1/-1;font-size:14px;color:#215b54}

@@ -8,7 +8,13 @@ The project owner reports manually testing the original Discovered spreadsheet a
 
 ## Follow-up with the original CSV
 
-See [customer acceptance and reproduction](CUSTOMER-CHECK.md) for the subsequent two-date run. The default suite runs 82 tests and skips six opt-in checks. With the original export supplied privately, all 88 passed. The [customer tests](checks/customer.test.js) check source membership, timing, exceptions and draft membership. The [Chrome check](checks/customer-browser.cjs) checks visible guidance, group counts, assignment, review, reopening, undo, progress totals, clipboard and downloaded drafts. Run it locally with a fresh private output directory. Never point it at the public evidence folder.
+See [customer acceptance and reproduction](CUSTOMER-CHECK.md) for the subsequent two-date run. The default suite runs 86 tests and skips six opt-in checks. With the original export supplied privately, all 92 passed for this revision. The [customer tests](checks/customer.test.js) check source membership, timing, exceptions and draft membership. The [Chrome check](checks/customer-browser.cjs) checks visible guidance, group counts, assignment, review, reopening, undo, progress totals, clipboard and downloaded drafts. Run it locally with a fresh private output directory. Never point it at the public evidence folder.
+
+## Session corrections
+
+See the [before-and-after evidence](evidence/session-corrections/README.md). The regression check switches between historical entries, changes a stage, revisits unfinished work after filtering and verifies that confirmation and review reasons are refreshed while notes survive.
+
+Run `npm run build` and then `node checks/corrections.cjs` with Chrome, playwright-core and port 4176 available. The synthetic browser check exercises a blank date and manager, a conflicting history, correction undo, changes to waiting time on the same row, blocked sharing, review of preserved edits, a manager losing their last reminder and reset protection. No actual customer values were supplied to fill blanks. The uncorrected customer reports and downloaded drafts matched the deployed baseline on both dates.
 
 ## Synthetic evidence
 

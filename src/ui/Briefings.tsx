@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Copy, Download, Mail, PenLine, RotateCcw } from 'lucide-react'
-import { downloadText, mailLink, type Draft, type Dispatch } from '../workspace/session'
+import { downloadText, mailLink, type Draft, type Dispatch, type Session } from '../workspace/session'
 
 function download(drafts: Draft[], date: string) {
   const text = downloadText(drafts)
@@ -16,13 +16,15 @@ function Composer({ draft, dispatch }: { draft: Draft; dispatch: Dispatch }) {
   const [message, setMessage] = useState('')
   const { edit, subject, body, to, stale, baseline, generated, ready } = draft
   const link = mailLink(draft)
+  useEffect(() => setMessage(''), [baseline])
   function update(next: Draft['edit']) {
     setMessage('')
-    dispatch({ type: 'edit', key: draft.key, edit: next })
+    dispatch({ type: 'edit', key: draft.key, edit: { ...next, manager: generated.manager } })
   }
   function change(field: 'subject' | 'body', value: string) {
     const next = { ...edit, [field]: value === generated[field] ? undefined : value }
-    next.baseline = next.body === undefined && next.subject === undefined ? undefined : edit.baseline ?? baseline
+    next.baseline = next.body === undefined && next.subject === undefined ? undefined :
+      stale ? 'pending-review' : baseline
     update(next)
   }
   async function copy(value: string, label: string) {
@@ -38,9 +40,10 @@ function Composer({ draft, dispatch }: { draft: Draft; dispatch: Dispatch }) {
       <button className="quiet" disabled={!edit.baseline} onClick={() => {
         if (confirm('Replace your edits with the latest generated draft?')) update({ to })
       }}><RotateCcw/>Reset draft</button></div>
-    {stale && <div className="notice" role="alert">Applications changed. Compare your edits with the current reminder before sharing.
-      <details><summary>View latest draft</summary><div className="body">{generated.subject}{'\n\n'}{generated.body}</div></details>
-      <button className="outline" onClick={() => update({ ...edit, baseline })}>I checked my edits</button>
+    {stale && <div className="notice" role="alert">Your edits are saved in this session. The application details changed. Compare the latest draft below and update your text before sharing. Replace any earlier copies or downloads.
+      <details key={baseline}><summary>View latest draft</summary><div className="body">{generated.subject}{'\n\n'}{generated.body}</div>
+        <button className="outline" onClick={() => update({ ...edit, baseline })}>I checked my edits</button>
+      </details>
     </div>}
     <label>Manager email<input autoComplete="off" type="email" value={to} placeholder="Enter a recipient to open your email app" onChange={e => update({ ...edit, to: e.target.value })}/></label>
     {to && ready && !link && <p role="alert">Enter one valid manager email address.</p>}
@@ -52,18 +55,24 @@ function Composer({ draft, dispatch }: { draft: Draft; dispatch: Dispatch }) {
       <button disabled={!ready} className="outline" onClick={() => copy(body, 'Email')}><Copy/>Copy email</button>
       <button className="primary" disabled={!link || link.length > 2000} onClick={() => { window.location.href = link }}><Mail/>Open in email app</button>
     </div>
-    <span role="status">{message}</span>
+    <span role="status">{!stale && message}</span>
     <p>{link.length > 2000 ? 'This draft may be too long for your email app. Copy the text instead.' : 'If your email app does not open, copy the subject and email manually.'}</p>
   </section>
 }
 
-export function Briefings({ drafts, date, dispatch }: { drafts: Draft[]; date: string; dispatch: Dispatch }) {
+export function Briefings({ drafts, date, dispatch, edits }: { edits: Session['edits']; drafts: Draft[]; date: string; dispatch: Dispatch }) {
   const [key, setKey] = useState('')
   const selected = drafts.find(d => d.key === key) ?? drafts[0]
+  const held = [...edits].filter(([id, edit]) => edit.baseline && !drafts.some(d => d.key === id))
   return <section id="briefings">
     <div className="row"><h2>Manager briefings</h2>
       {!!selected && <button className="outline" disabled={drafts.some(d => !d.ready)} onClick={() => download(drafts, date)}><Download/>Download all drafts</button>}
     </div>
+    {held.map(([id, edit]) => <details key={id} className="notice">
+      <summary>Saved edits for {edit.manager ?? id} · No pending reminders</summary>
+      <p>Sharing is off. Your edits stay here for this session and return if this manager has a draft again.</p>
+      <div className="body">{[edit.subject,edit.body].filter(Boolean).join('\n\n')}</div>
+    </details>)}
     {!selected ? <p className="card empty"><Mail/>No pending manager reminders. Check unassigned applications and verification issues below.</p> :
       <div className="split card">
         <aside>

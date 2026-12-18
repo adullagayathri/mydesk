@@ -22,7 +22,7 @@ Active reviews now expose the existing threshold as `firstDay` so the summary ca
 
 ## How to handle exceptions
 
-- Open **Verification** first. Five cases lack dates. Confirm stage entry in Discovered before calculating a wait. Two histories move backward. Check whether each represents a restart, a correction or a separate application. Confirm the current stage and re-export.
+- Open **Verification** first. Five cases lack dates. Confirm stage entry in Discovered before calculating a wait. Two histories move backward. Check whether each represents a restart, a correction or a separate application. If known, confirm the current details for this session. Keep uncertain cases in Verification. Update Discovered for future exports.
 - Open **Unassigned** and read the timing guidance. Expand a record to choose a manager. Confirm ownership before assigning. Assignment affects this session only. Correct the source separately.
 - **Warnings in the original file** lists ten applications with missing managers. One also lacks a date and appears in Verification. The other six verification cases are absent from this filter. Each application counts once across the six dashboard groups. Warnings are a separate view of those same applications. Closed and within-time cases require no reminder on the selected date.
 
@@ -30,7 +30,13 @@ Active reviews now expose the existing threshold as `firstDay` so the summary ca
 
 The original review found that collapsed records hid reasons and next steps. In the updated build, open Verification and Unassigned without expanding any record. Each summary explains why the application is outside generated drafts and what to do next. Look for both the date and manager instructions on the overlapping case. Expand to inspect source rows or assign an eligible application. The summary describes generated draft eligibility. It does not analyze manual email edits.
 
-The updated production build passed all 88 tests and the two Chrome scenarios. The browser check also captures the collapsed lists at 1360 and 375 pixels and checks mobile page width. Both downloaded draft files matched the initial acceptance downloads byte for byte. The mobile check uses a resized desktop browser.
+The pre-correction production build passed all 88 tests and the two Chrome scenarios. The browser check also captures the collapsed lists at 1360 and 375 pixels and checks mobile page width. Both downloaded draft files matched the initial acceptance downloads byte for byte. The mobile check uses a resized desktop browser.
+
+## Reversible corrections
+
+The [session correction checks](evidence/session-corrections/README.md) passed on both review dates. With no corrections, the original results above stayed unchanged. The original files, detailed outputs and customer screenshots remain private.
+
+Separate hypothetical decisions on four applications reduced Verification from seven to three. With those test inputs, draft entries rose from 18 to 21 on November 30 and from 24 to 28 on December 18. One case initially moved to Unassigned until a hypothetical manager was supplied. Undo restored the original counts and downloaded drafts exactly. These scenarios exercise the interface and do not establish any missing customer facts.
 
 ## Comparison with the initial submission
 
@@ -54,7 +60,9 @@ export MYDESK_PRIVATE_DIR="$(mktemp -d)"
 npm test
 npm run build
 npm install --prefix "$MYDESK_PRIVATE_DIR/tools" playwright-core@1.66.0
-NODE_PATH="$MYDESK_PRIVATE_DIR/tools/node_modules" node checks/customer-browser.cjs
+export NODE_PATH="$MYDESK_PRIVATE_DIR/tools/node_modules"
+node checks/customer-browser.cjs
+node checks/corrections.cjs
 ```
 
 Use a fresh private output directory per run. The tests refuse to overwrite actual reports. Without MYDESK_CSV the six customer tests skip. With only MYDESK_CSV set, run `npm test -- checks/customer.test.js` for assertions without report files. The hash check detects even line-ending changes. Threshold probes change only the review date and inspect a single application each, without treating those dates as reconstructed pipelines.
