@@ -98,7 +98,13 @@ nav a[aria-current]{background:var(--yellow)}
 .dashboard p,aside p{color:var(--muted);font-size:14px;margin:9px 0}
 .progress p{color:var(--blue);margin-bottom:0}
 small{color:var(--muted);font-weight:600}
-.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:24px 0 6px}
+.applicationCounts{margin-top:24px}
+.warningSummary{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.warningSummary>div{flex:1 1 360px}
+.warningSummary p{color:inherit;margin:3px 0 6px}
+.warningSummary span{display:inline-block;font-weight:600;margin-right:16px}
+.records .sourceHint{grid-column:1/-1;font-weight:500;color:#794211;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:10px 0 6px}
 .stats button{padding:16px 12px;align-items:start;flex-direction:column;justify-content:start;gap:6px;border-radius:17px;border:0;background:var(--blue);font-size:13px;text-align:left}
 .stats button:first-child{background:var(--ink);color:white}
 .stats button:nth-child(2){background:var(--mint)}
@@ -136,7 +142,11 @@ aside [aria-pressed=true],aside [aria-pressed=true]:hover{background:var(--ink);
 details+details{border-top:1px solid var(--line)}
 summary{display:flex;align-items:center;gap:12px;padding:17px 22px;cursor:pointer;font-weight:600}
 summary:focus-visible{outline-offset:-4px}
-summary span+span{margin-left:auto;font-size:14px;font-weight:450;text-align:right}
+summary span:nth-child(2){margin-left:auto;font-size:14px;font-weight:450;text-align:right}
+.records summary{display:grid;grid-template-columns:minmax(0,1fr) auto auto;row-gap:5px;overflow-wrap:anywhere}
+.records .draftGuidance{grid-column:1/-1;color:var(--text);font-size:14px;font-weight:400}
+.stageHistory{display:block;margin:4px 0;font-weight:600;color:var(--ink)}
+.draftGuidance strong{font-weight:650}
 summary:hover,details[open]{background:#f2f5ff}
 details[open] summary svg{transform:rotate(180deg)}
 .details{padding:0 22px 14px}
@@ -220,7 +230,7 @@ textarea{resize:vertical;line-height:1.6;font-size:15px}
   .dashboard h1{font-size:46px}
   h2{font-size:34px}
   summary{padding:16px 12px;font-size:14px}
-  summary span+span{font-size:12px;min-width:85px}
+  summary span:nth-child(2){font-size:12px;min-width:85px}
   .details{padding:0 10px}
   dl{grid-template-columns:repeat(2,minmax(0,1fr))}
   .reviewBox{padding:10px}

@@ -6,6 +6,14 @@ export const labels = {
   'Follow-up': 'Needs follow-up', Reviewed: 'Reviewed', Unassigned: 'Unassigned', Verification: 'Verification',
   Within: 'Within timeframe', Closed: 'Closed',
 }
+const explanations = {
+  'Follow-up': 'Ready for a manager draft',
+  Reviewed: 'Handled this session',
+  Unassigned: 'Choose a hiring manager',
+  Verification: 'Check missing or conflicting details first',
+  Within: 'Follow-up not due yet',
+  Closed: 'No reminder needed',
+}
 const icons = { 'Follow-up':Clock3, Reviewed:CircleCheckBig, Unassigned:UserRoundSearch, Verification:ShieldQuestion, Within:ListChecks, Closed:Archive }
 export const filters = Object.keys(labels) as Item['category'][]
 const links = [
@@ -13,7 +21,8 @@ const links = [
   ['activity','Activity',Activity], ['receipt','Receipt',FileCheck2],
 ] as const
 
-export function Navigation({total, done}:{ total:number; done:number }) {
+export function Navigation({ready, waiting, done}:{ ready:number; waiting:number; done:number }) {
+  const total = ready + waiting + done
   const [active,setActive] = useState('overview')
   useEffect(() => {
     function update() {
@@ -32,7 +41,11 @@ export function Navigation({total, done}:{ total:number; done:number }) {
         <circle cx="50" cy="50" r="44" stroke="#ffffff38"/>
         <circle cx="50" cy="50" r="44" pathLength="100" strokeDasharray="100" strokeDashoffset={100-percent} stroke="var(--yellow)"/>
       </svg><b>{total ? percent+'%' : '—'}</b></div>
-      <b>Review progress</b><p aria-live="polite">{total ? done+' of '+total+' follow-ups reviewed' : 'No follow-ups identified'}</p>
+      <div aria-live="polite" aria-atomic="true">
+        <b>Review progress</b>
+        <p>{total ? done + ' of ' + total + (total === 1 ? ' follow-up' : ' follow-ups') + ' reviewed' : 'No follow-ups identified'}</p>
+        {total > 0 && <p>{ready} ready for drafts<br/>{waiting} awaiting a manager</p>}
+      </div>
     </div>
   </div>
 }
@@ -42,7 +55,7 @@ export function Stats({ items, show }: { items:Item[]; show:(key:Item['category'
     const Icon = icons[key]
     return <button className="card" key={key} onClick={() => show(key)}>
       <span className="row"><Icon/><ArrowUpRight/></span>
-      <strong>{items.filter(r => r.category === key).length}</strong><span>{labels[key]}</span>
+      <strong>{items.filter(r => r.category === key).length}</strong><b>{labels[key]}</b><span>{explanations[key]}</span>
     </button>
   })}</div>
 }

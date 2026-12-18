@@ -7,19 +7,72 @@ import { Briefings } from './Briefings'
 
 import { filters, labels, Navigation, Stats, Timeline } from './Overview'
 
+const historyDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' })
+
+function datedHistory(sources: Item['review']['application']['sources']) {
+  // Same-day conflicts have no reliable order. Keep them together.
+  const stages = new Map<string, Set<string>>()
+  for (const { statusDate, status } of sources) {
+    if (!statusDate || !status) continue
+    const group = stages.get(statusDate) ?? new Set<string>()
+    group.add(status)
+    stages.set(statusDate, group)
+  }
+  return [...stages.keys()].sort().map(day =>
+    historyDate.format(new Date(day)) + ' · ' + [...stages.get(day)!].join(' / ')
+  ).join(' → ')
+}
+
+function draftGuidance({ review, completion }: Item) {
+  const { application, outcome, needsFollowUp } = review
+  if (completion) {
+    const reason = completion.reason === 'Other' ? 'Reviewed this session' : completion.reason
+    return reason + '. Reopen if follow-up is still needed.'
+  }
+  if (outcome === 'Follow-up') return null
+  if (outcome === 'Closed') return application.selected?.status + '. No follow-up needed.'
+  if (outcome === 'Verification') {
+    const { reasons, sources } = application
+    const backward = reasons.includes('Status moved backward.')
+    const action = backward
+      ? 'Confirm the current stage and whether the application restarted'
+      : sources.some(row => !row.statusDate)
+        ? 'Confirm when the candidate entered this stage'
+        : 'Check the flagged details against the original records'
+    const missingManager = sources.some(row => !row.manager)
+    const issues = missingManager ? [...reasons, 'Missing hiring manager.'] : reasons
+    const owner = missingManager ? ' and confirm the hiring manager' : ''
+    return <>{issues.join(' ')}{' '}
+      {backward && <span className="stageHistory">{datedHistory(sources)}</span>}
+      {action}{owner} in Discovered. Upload a fresh export.</>
+  }
+  const reassess = 'Recheck on day ' + review.firstDay + ' if the status is unchanged.'
+  if (outcome === 'Unassigned') {
+    return needsFollowUp
+      ? 'Missing hiring manager. Follow-up due. Expand to assign a manager for this session.'
+      : 'Missing hiring manager. Confirm ownership and assign a manager. ' + reassess
+  }
+  return application.selected?.status + ' is still within the follow-up window. ' + reassess
+}
+
 function RecordDetails({ entry, headers, dispatch, form }: { form?: Form; entry: Item; headers: string[]; dispatch: Dispatch }) {
   const { review, category } = entry
   const { application: item, outcome, needsFollowUp, days } = review
   const row = item.selected ?? item.sources[0]
+  const guidance = draftGuidance(entry)
+  const hints = item.warnings.filter(warning =>
+    warning !== 'Missing hiring manager.' || (category !== 'Verification' && category !== 'Unassigned'))
   return <details>
     <summary><span>{row.name || 'Name missing'} · {row.jobTitle || 'Job missing'}</span>
-      <span>{labels[category]}{days !== null && ' · ' + days + (days === 1 ? ' day' : ' days')}</span><ChevronDown/></summary>
+      <span>{labels[category]}{days !== null && ' · ' + days + (days === 1 ? ' day' : ' days')}</span><ChevronDown/>
+      {guidance && <span className="draftGuidance"><strong>Outside drafts</strong> · {guidance}</span>}
+      {hints.length > 0 && <span className="sourceHint">Original file · {hints.join(' ')}</span>}
+    </summary>
     <div className="details">
       {item.selected && <p>{row.status} · {row.manager || 'No manager'} · Selected row {row.worksheet?.row ?? row.sourceRow}</p>}
       {outcome === 'Unassigned' && <p>{needsFollowUp ? 'Needs follow-up. ' : 'Within timeframe. '}No manager recorded.</p>}
       {!entry.completion && review.action && <p>{review.action}</p>}
       {item.reasons.map(reason => <p key={reason}>{reason}</p>)}
-      {item.warnings.map(warning => <p className="warning" key={warning}>{warning}</p>)}
       <RecordActions form={form} item={entry} dispatch={dispatch}/>
       {item.sources.map(source => <div key={source.sourceRow} className="source">
         <b>{source.worksheet ? source.worksheet.name + ' · Excel row ' + source.worksheet.row : 'Source row ' + source.sourceRow}</b>
@@ -42,6 +95,11 @@ export function Dashboard({ report, dateControl, file, sample, sheet, switchShee
   const [filter, setFilter] = useState<Item['category'] | 'All' | 'Warnings'>('All')
   const [page, setPage] = useState(0)
   const warnings = items.filter(r => r.original.application.warnings.length)
+  const warningGroups = filters.map(key => ({
+    key, count: warnings.filter(item => item.category === key).length,
+  })).filter(group => group.count)
+  const ready = items.filter(item => item.category === 'Follow-up').length
+  const dueWithoutManager = items.filter(item => item.category === 'Unassigned' && item.review.needsFollowUp).length
   const visible = filter === 'All' ? items : filter === 'Warnings' ? warnings : items.filter(r => r.category === filter)
   const current = Math.min(page, Math.max(0, Math.ceil(visible.length / 25) - 1))
   function show(value: typeof filter, next = 0) {
@@ -52,7 +110,7 @@ export function Dashboard({ report, dateControl, file, sample, sheet, switchShee
     records?.scrollIntoView()
   }
   return <main className="dashboard" id="overview">
-    <Navigation total={reviews.filter(r => r.needsFollowUp).length} done={reviewed.size}/>
+    <Navigation ready={ready} waiting={dueWithoutManager} done={reviewed.size}/>
     <div className="desk">
     <div className="row"><div><small>MyDesk · {sample ? 'Sample review' : file}{sheet && ' · ' + sheet.name}</small><h1>Hiring review</h1></div>{dateControl}</div>
     {switchSheet && <button className="quiet" onClick={switchSheet}>Choose another worksheet</button>}
@@ -60,8 +118,21 @@ export function Dashboard({ report, dateControl, file, sample, sheet, switchShee
     <p className="coverage">Only applications in this {sheet ? 'worksheet' : 'file'} were checked. Include older active applications in your export.</p>
     {report.warnings.map(w => <p key={w} className="notice">{w}</p>)}
     {!reviews.some(r => r.needsFollowUp) && <p className="notice">No follow-ups identified in this file. Check any unresolved records below.</p>}
-    <Stats items={items} show={show}/>
-    {!!warnings.length && <button className="notice" onClick={() => show('Warnings')}>Source file warnings for {warnings.length} {warnings.length === 1 ? 'case' : 'cases'} →</button>}
+    <section className="applicationCounts" aria-label="Application counts">
+      <p><strong>{items.length} {items.length === 1 ? 'application' : 'applications'}</strong> · Each application appears in one group below.</p>
+      <Stats items={items} show={show}/>
+      {!!warnings.length && <div className="notice warningSummary">
+        <div>
+          <strong>Warnings in the original file</strong>
+          <p>These are details to double-check on applications already counted above. A warning alone doesn’t block a draft.</p>
+          <div aria-live="polite">{warningGroups.map(({ key, count }) =>
+            <span key={key}>{labels[key]} {count}</span>)}</div>
+        </div>
+        <button className="outline" onClick={() => show('Warnings')}>
+          View {warnings.length} {warnings.length === 1 ? 'application' : 'applications'} with warnings →
+        </button>
+      </div>}
+    </section>
     <Briefings drafts={drafts} date={report.reportDate} dispatch={dispatch}/>
     <datalist id="managerNames">{managers.map(name => <option key={name} value={name}/>)}</datalist>
     <section id="records" tabIndex={-1}>
@@ -69,9 +140,12 @@ export function Dashboard({ report, dateControl, file, sample, sheet, switchShee
         <select aria-label="Filter applications" value={filter} onChange={e => show(e.target.value as typeof filter)}>
           <option value="All">All applications</option>
           {filters.map(key => <option key={key} value={key}>{labels[key]}</option>)}
-          <option>Warnings</option>
+          <option value="Warnings">Warnings in original file</option>
         </select>
       </div>
+      {filter === 'Verification' && <p>Check these details in Discovered before sending a reminder. If the date and manager are both missing, confirm both and upload a fresh export.</p>}
+      {filter === 'Unassigned' && <p>These applications have enough information to check timing. Choose a manager here for this session. Only due reminders enter drafts.</p>}
+      {filter === 'Warnings' && <p>These applications also appear in their current groups. Warnings stay visible because assigning someone here leaves the original file unchanged.</p>}
       <p>Expand a record to assign a manager, review a reminder or see its history. Make corrections in Discovered and upload a fresh export.</p>
       <div className="card records">
         {!visible.length && <p className="empty">No applications in this view.</p>}
@@ -91,7 +165,7 @@ export function Dashboard({ report, dateControl, file, sample, sheet, switchShee
       <p>{rows.length} source {rows.length === 1 ? 'row' : 'rows'} · {reviews.length} application {reviews.length === 1 ? 'group' : 'groups'} · {rows.length - reviews.length} additional rows retained in group histories</p>
       <p>Blank rows skipped: {blankRows.length}{!!blankRows.length && ' (' + blankRows.map(r => r + (sheet?.headerRow ?? 0)).join(', ') + ')'}. {sheet ? 'Excel header row ' + sheet.headerRow + '.' : 'Row 1 is the first record after the header.'}</p>
       <b>Current session</b>
-      <p>{assignments.size} assigned here · {reviewed.size} reviewed · {items.filter(i => i.review.needsFollowUp && !i.completion).length} pending including unassigned</p>
+      <p>{assignments.size} assigned here · {reviewed.size} reviewed · {ready + dueWithoutManager} pending ({dueWithoutManager} without a manager)</p>
       <p><ShieldCheck/> Processed in this browser. No email sent. Start over to clear this review.</p>
     </section>
     </div>

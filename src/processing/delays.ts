@@ -35,7 +35,7 @@ export function evaluateDelay(application: ApplicationCase, reportDate: string) 
     }
   const needsFollowUp = days >= rule.firstDay
   return {
-    application, days, needsFollowUp, action: needsFollowUp ? rule.action : null,
+    application, days, needsFollowUp, firstDay: rule.firstDay, action: needsFollowUp ? rule.action : null,
     outcome: !row.manager ? 'Unassigned' : needsFollowUp ? 'Follow-up' : 'Within',
   } as const
 }
